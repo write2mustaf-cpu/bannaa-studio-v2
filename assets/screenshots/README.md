@@ -20,6 +20,10 @@ cd android
 
 Nothing is written unless `-Dm3e.shots` is set, so a normal test run stays clean.
 
+If you have no JDK on the machine you are reading this from, run the **Screenshots** workflow from the
+Actions tab instead (`workflow_dispatch`): it renders the set you pick and attaches the PNGs as a
+downloadable artifact. It never writes to the repository.
+
 ## What they are not
 
 They are not hand-drawn mockups: every pixel comes from the same composables the APK runs. They are
