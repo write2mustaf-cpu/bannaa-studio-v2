@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Bannaa Studio — native Android studio for Material 3 Expressive screens">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1A0F2E"/>
+      <stop offset="0.55" stop-color="#241650"/>
+      <stop offset="1" stop-color="#0E1B3A"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5A2A93"/>
+      <stop offset="0.5" stop-color="#3B3FBF"/>
+      <stop offset="1" stop-color="#1C6BFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <g transform="translate(540,96)">
+    <rect width="200" height="200" rx="42" fill="url(#ground)"/>
+    <g transform="scale(4.1667)">
+      <path fill="#FFFFFF" d="M14,13h17a2.5,2.5 0 0 1 2.5,2.5v2.5a2.5,2.5 0 0 1 -2.5,2.5h-17a2.5,2.5 0 0 1 -2.5,-2.5v-2.5a2.5,2.5 0 0 1 2.5,-2.5z"/>
+      <path fill="#FFFFFF" d="M14,23h9a2.5,2.5 0 0 1 2.5,2.5v7a2.5,2.5 0 0 1 -2.5,2.5h-9a2.5,2.5 0 0 1 -2.5,-2.5v-7a2.5,2.5 0 0 1 2.5,-2.5z"/>
+      <circle cx="32" cy="29" r="5.5" fill="#FFFFFF"/>
+    </g>
+  </g>
+  <text x="640" y="392" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="66" font-weight="bold" fill="#FFFFFF">BANNAA STUDIO</text>
+  <text x="640" y="446" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="27" fill="#C9C2D6">Design on the phone. Preview it. Build a signed APK on the phone.</text>
+  <text x="640" y="502" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="21" fill="#8F87A8">Kotlin · Jetpack Compose · Material 3 Expressive · no WebView · no network needed</text>
+</svg>

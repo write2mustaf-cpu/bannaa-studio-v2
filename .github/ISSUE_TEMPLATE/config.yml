@@ -1,8 +1,17 @@
 blank_issues_enabled: true
 contact_links:
-  - name: الأسئلة والمناقشات · Questions
+  - name: 🔒 ثغرة أمنية · Security vulnerability
+    url: https://github.com/write2mustaf-cpu/bannaa-studio-v2/security/policy
+    about: لا تكتب الثغرة في مشكلة عامة. اقرأ سياسة الأمان وأبلغ سرًّا.
+  - name: 💬 الأسئلة والمناقشات · Questions
+    url: https://t.me/+ZXt8aHvs5ok2ZjM0
+    about: سؤال عن الاستخدام أو مساعدة في التركيب، وليس عطلًا.
+  - name: 📣 قناة التحديثات · Updates
     url: https://t.me/SourceForging
-    about: سؤال عن الاستخدام أو نقاش تصميم، وليس عطلًا.
-  - name: كل الإصدارات · Releases
-    url: https://github.com/write2mustaf-cpu/bannaa-studio/releases
+    about: كل إصدار جديد يُعلَن هنا أولًا.
+  - name: ⬇️ كل الإصدارات · Releases
+    url: https://github.com/write2mustaf-cpu/bannaa-studio-v2/releases
     about: نزّل آخر APK موقّع قبل الإبلاغ عن عطل، فقد يكون أُصلح.
+  - name: 📧 البريد الإلكتروني · Email
+    url: mailto:mwings740@gmail.com
+    about: للبلاغات الخاصة وطلبات التعاون.

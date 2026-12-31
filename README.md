@@ -1,50 +1,196 @@
-# Bannaa Studio — بنّاء ستوديو
+<p align="center">
+  <img src="assets/branding/banner.png" alt="Bannaa Studio — بنّاء ستوديو" width="100%">
+</p>
+
+<h1 align="center">Bannaa Studio · بنّاء ستوديو</h1>
 
 <p align="center">
-  <a href="https://github.com/write2mustaf-cpu/bannaa-studio/issues/new/choose">
-    <img alt="الإبلاغ عن مشكلة" height="32"
-         src="https://img.shields.io/badge/%D8%A7%D9%84%D8%A5%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D9%85%D8%B4%D9%83%D9%84%D8%A9-d32f2f?style=for-the-badge&logo=github&logoColor=white">
-  </a>
-  <a href="https://github.com/write2mustaf-cpu/bannaa-studio/compare">
-    <img alt="طلب سحب" height="32"
-         src="https://img.shields.io/badge/%D8%B7%D9%84%D8%A8%20%D8%B3%D8%AD%D8%A8-1f6feb?style=for-the-badge&logo=git&logoColor=white">
-  </a>
+  <b>A native Android studio for Material 3 Expressive screens.</b><br>
+  Design on the phone, preview the result, and build a signed APK on the phone —<br>
+  no WebView, no web files, no network.
 </p>
 
 <p align="center">
-  <sub>
-    وجدت عطلًا؟ <a href="https://github.com/write2mustaf-cpu/bannaa-studio/issues/new/choose">أبلغ عنه</a> ·
-    عندك تعديل؟ <a href="https://github.com/write2mustaf-cpu/bannaa-studio/compare">افتح طلب سحب</a> ·
-    كيف تساهم؟ <a href="CONTRIBUTING.md">CONTRIBUTING.md</a>
-  </sub>
+  <a href="https://github.com/write2mustaf-cpu/bannaa-studio-v2/actions/workflows/ci.yml">
+    <img alt="CI" src="https://github.com/write2mustaf-cpu/bannaa-studio-v2/actions/workflows/ci.yml/badge.svg">
+  </a>
+  <img alt="Version" src="https://img.shields.io/badge/version-1.17.0-6750A4?style=flat-square">
+  <img alt="Android" src="https://img.shields.io/badge/Android-10%2B%20(API%2029)-3DDC84?style=flat-square&logo=android&logoColor=white">
+  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-2.2.21-7F52FF?style=flat-square&logo=kotlin&logoColor=white">
+  <img alt="Compose" src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white">
+  <img alt="No WebView" src="https://img.shields.io/badge/WebView-none-critical?style=flat-square">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-1E6B3A?style=flat-square">
 </p>
 
-A native Android studio for Material 3 Expressive screens. Design on the phone, preview the result,
-and build a signed APK on the phone — with no WebView, no web files and no network.
+<p align="center">
+  <a href="#العربية">العربية</a> ·
+  <a href="#english">English</a> ·
+  <a href="#التنزيل">Download</a> ·
+  <a href="#الوثائق--documentation">Docs</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="#official-links--support--روابطنا-والدعم">Support</a>
+</p>
 
-Kotlin, Jetpack Compose, Material 3 Expressive. `minSdk 29`, `targetSdk 36`, package
-`ai.m3ecanvas.app`.
+---
 
-## Download
+<div dir="rtl">
 
-The signed build is attached to the release:
+## العربية
 
-| File | What it is |
+### ما هو؟
+
+**بنّاء ستوديو** استوديو تصميم كامل يعمل على الهاتف: ترسم شاشات Material 3 Expressive بإيماءات
+الإصبع، تعاينها كما ستظهر على الجهاز، ثم تبني منها **APK موقّعًا** من داخل التطبيق نفسه — بلا
+حاسوب، وبلا خدمة بناء، وبلا اتصال بالشبكة.
+
+مكتوب بـ Kotlin وJetpack Compose، ومعرّف الحزمة `ai.m3ecanvas.app`، و`minSdk 29` (أندرويد 10)،
+و`targetSdk 36`.
+
+### لماذا هو مختلف
+
+| القاعدة | ماذا تعني |
 |---|---|
-| `bannaa-1.14.0-release.apk` | signed release build (R8, resources shrunk) |
-| `bannaa-1.14.0-debug.apk` | debug build, unshrunk, for inspecting |
+| **أصلي ١٠٠٪** | لا WebView، ولا ملفات HTML، ولا شاشة تُرسم في متصفح. كل بكسل بـ Compose. |
+| **يعمل بلا شبكة** | التصميم والمعاينة والبناء لا تحتاج إنترنت. الشبكة للمساعد فقط، حين تضغط إرسال. |
+| **يبني نفسه بنفسه** | باني الـ APK داخل التطبيق: XML ثنائي، وجدول موارد، وأيقونة، وdex، وتوقيع apksig v2/v3. |
+| **يثبت قبل أن يقول تم** | `ApkCheck` يقرأ الملف الناتج مرة أخرى ويتحقق من التوقيع قبل إعلان النجاح. |
+| **لا حساب ولا تتبّع** | لا تسجيل، ولا تحليلات، ولا شيء يُرسل إلى أحد. |
 
-Every build is attached to its [release](https://github.com/write2mustaf-cpu/bannaa-studio/releases/latest).
+### المميزات
 
-## What it does
+* **المشاريع** — مصغّرات حيّة لكل مشروع، تُرسم بالمُصيِّر نفسه الذي يرسم اللوحة. ستة قوالب، كل
+  واحد بلوحته الخاصة: قائمة قراءة، ميزانية، رحلات، سجل تمارين، عناية بالنبات، مؤونة.
+  بحث، واستيراد وتصدير، وروابط.
+* **المصمم** — شريط لوحات (المكوّنات، الإضافة، الطبقات، الثيم، المساعد، الخصائص)، وشريط أدوات،
+  ولوحة إطارات هاتف 412×892 وإطارات مكتب، مع سحب وخطوط محاذاة ومقابض تحديد وأسهم إجراء.
+  مفتّش خصائص بثلاثة تبويبات. من 840dp تصبح ثلاثة أعمدة.
+* **المعاينة** — شاشة واحدة كبيرة، واللمس ينقلك بين الشاشات بانتقالاتها، والشاشات الطويلة تتمرّر،
+  والمؤقتات تعدّ وتُوقف وتُصفَّر.
+* **المساعد** — أي نقطة نهاية بشكل OpenAI بمفتاحك، محفوظ مشفّرًا AES-GCM في Android Keystore.
+  يصوغ تصميمًا كاملًا أو يعدّل ما على الشاشة، ولا يُطبَّق الجواب إلا بعد أن تضغط «طبّق».
+* **البناء** — عملية `:builder` منفصلة تجمع الـ APK داخل الجهاز، وتُسجّل كل خطوة، ويمكن إلغاؤها،
+  ثم تثبّت الناتج أو تشاركه.
+* **سبع لغات** — العربية، الإنجليزية، الروسية، الهندية، اليابانية، الكورية، الصينية المبسطة،
+  مع واجهة RTL كاملة للعربية.
 
-* **Projects** — live miniatures of every project drawn by the same renderer as the canvas, six
-  templates each in its own palette (reading list, budget, trips, workout log, plant care, pantry),
-  search, import and export, links.
-* **Designer** — a rail of panels (parts, add, layers, theme, assistant, properties), a tool strip, a
-  canvas of 412×892 phone frames and desktop frames with drag, alignment guides, selection grips and
-  dashed action arrows, plus a properties inspector with three tabs (design, trigger, prompt).
-  Phones get bottom sheets; from 840dp the rail, canvas and panel stand as three columns.
+### التنزيل
+
+| الملف | الحجم | البصمة SHA-256 |
+|---|---|---|
+| [`dist/bannaa-studio-1.17.0.apk`](dist/bannaa-studio-1.17.0.apk) | 8,894,522 بايت | `f4eb777025796693bb49afcc96583f691db592fe446ad0f364f70d5dba2d4814` |
+| [`dist/bannaa-studio-1.16.0.apk`](dist/bannaa-studio-1.16.0.apk) | 8,822,438 بايت | `2bc685e90234fd4bb8d9db50c09f6c25c28a705447a61ace2ebef2260b8a17c0` |
+
+```bash
+sha256sum bannaa-studio-1.17.0.apk
+# f4eb777025796693bb49afcc96583f691db592fe446ad0f364f70d5dba2d4814
+```
+
+> التحديث فوق نسخة مثبَّتة يعمل إن كان المفتاح نفسه. لا يوجد أي مفتاح توقيع في هذا المستودع.
+
+### البناء من المصدر
+
+تحتاج **JDK 17**، و**Android SDK** فيه `platforms;android-36` و`build-tools;36.0.0`.
+
+```bash
+export ANDROID_HOME=$HOME/android-sdk
+cd android
+./gradlew :app:testDebugUnitTest     # الاختبارات
+./gradlew :app:assembleDebug         # APK للتجربة
+./gradlew :app:assembleRelease       # R8 + تصغير الموارد، يوقّع إن وُجد keystore.properties
+```
+
+التوقيع: `android/keystore.properties` (متجاهَل من Git) أو متغيرات `M3E_KEYSTORE`،
+`M3E_STORE_PASSWORD`، `M3E_KEY_PASSWORD`. بلا مفتاح، يُستخدم مفتاح التصحيح للتجربة فقط.
+
+### هيكل المستودع
+
+```
+bannaa-studio-v2/
+├── android/                 التطبيق نفسه — لا يُعدَّل إلا بطلب صريح
+│   ├── app/                 الواجهة، النموذج، وباني الـ APK
+│   ├── runtime/             الشيفرة التي تُشحن داخل كل APK يبنيه التطبيق
+│   ├── macrobenchmark/      قياس الإقلاع والملف الأساسي
+│   └── BUILD.md             كيف يُبنى APK على الهاتف، خطوة بخطوة
+├── dist/                    ملفات APK الجاهزة وبصماتها
+├── assets/branding/         الشعار واللافتة وصورة المشاركة
+├── docs/                    المعمارية، الإصدارات، الفروع، الأسئلة، التحقق
+├── .github/                 الفحوص، Dependabot، CODEOWNERS، القوالب
+├── SECURITY.md              سياسة الأمان والإبلاغ
+├── CONTRIBUTING.md          كيف تساهم
+├── SUPPORT.md               روابطنا والدعم
+├── PARITY.md                بند بند: ما أُثبت أنه يعمل، وما لم يُختبر
+└── LICENSE · NOTICE         رخصة MIT وإشعارات المصادر
+```
+
+خريطة الملفات التفصيلية (لكل مجلد ولكل ملف نقطة بداية): [docs/SOURCE-MAP.md](docs/SOURCE-MAP.md).
+
+### الوثائق · Documentation
+
+| الملف | ما فيه |
+|---|---|
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | الوحدات، مسار البيانات، قواعد لا تُخترق |
+| [docs/SOURCE-MAP.md](docs/SOURCE-MAP.md) | خريطة الشيفرة: كل مجلد وما يبدأ منه |
+| [docs/RELEASES.md](docs/RELEASES.md) | الإصدارات، البصمات، كيف يُصنع إصدار |
+| [docs/BRANCHES.md](docs/BRANCHES.md) | سياسة الفروع والوسوم |
+| [docs/FAQ.md](docs/FAQ.md) | أسئلة التنزيل والتركيب والبناء |
+| [docs/VERIFICATION.md](docs/VERIFICATION.md) | سجل التحقق وبصمات الملفات |
+| [android/README.md](android/README.md) | خريطة الشيفرة بالتفصيل |
+| [android/BUILD.md](android/BUILD.md) | كيف يُبنى APK داخل الجهاز |
+| [PARITY.md](PARITY.md) | ما أُثبت أنه يعمل، وما لم يُختبر |
+
+### الأمان
+
+الثغرات تُبلَّغ سرًّا، لا في المشكلات العامة: [SECURITY.md](SECURITY.md). لا مفاتيح ولا كلمات
+مرور في هذا المستودع، ولا في سجلاته، ولا في توثيقه.
+
+### المساهمة
+
+اقرأ [CONTRIBUTING.md](CONTRIBUTING.md) و[قواعد السلوك](CODE_OF_CONDUCT.md). أهم بند فيه:
+**قل ما لم تختبره.** البند غير المُختبَر يُذكر، ولا يُخفى.
+
+### المصدر والتاريخ
+
+هذا المستودع نسخة مستقلة من مشروع بنّاء ستوديو، أُنشئت للحفاظ على التطبيق وتطويره. المستودع
+الأصلي محفوظ كما هو ولا تُكتب فيه أي عملية من هنا.
+
+### الرخصة
+
+MIT — انظر [LICENSE](LICENSE) و[NOTICE](NOTICE).
+
+</div>
+
+---
+
+## English
+
+### What it is
+
+**Bannaa Studio** is a complete design studio that runs on the phone: draw Material 3 Expressive
+screens with your finger, preview them exactly as they will look, then build a **signed APK** from
+inside the app itself — no computer, no build server, no network.
+
+Kotlin and Jetpack Compose, package `ai.m3ecanvas.app`, `minSdk 29` (Android 10), `targetSdk 36`.
+
+### Why it is different
+
+| Rule | What it means |
+|---|---|
+| **100% native** | No WebView, no HTML files, no screen drawn in a browser. Every pixel is Compose. |
+| **Works offline** | Design, preview and build need no network. The network is for the assistant only, when you press send. |
+| **It builds itself** | An in-app APK builder: binary XML, resource table, icon, dex, apksig v2/v3 signing. |
+| **It proves the build** | `ApkCheck` re-reads the produced APK and verifies the signature before reporting success. |
+| **No account, no tracking** | No sign-up, no analytics, nothing sent anywhere. |
+
+### Features
+
+* **Projects** — live thumbnails drawn by the same renderer as the canvas. Six templates, each in
+  its own palette: reading list, budget, trips, workout log, plant care, pantry. Search, import and
+  export, links.
+* **Designer** — a rail of panels (parts, add, layers, theme, assistant, properties), a tool strip,
+  a canvas of 412×892 phone frames and desktop frames with drag, alignment guides, selection grips
+  and dashed action arrows, plus a properties inspector with three tabs. From 840dp the rail, canvas
+  and panel stand as three columns.
 * **Preview** — one screen large, taps move between screens with their transitions, long screens
   scroll, timers count down and can be paused and reset.
 * **Assistant** — any OpenAI-shaped endpoint with your own key, stored AES-GCM encrypted in the
@@ -53,78 +199,125 @@ Every build is attached to its [release](https://github.com/write2mustaf-cpu/ban
 * **Build** — a separate `:builder` process assembles the APK in-process: binary XML, resource table,
   icon, the runtime dex, apksig v2/v3 signing, then reads the file back before calling the build
   done. Logs every step, can be cancelled, installs or shares the result.
+* **Seven languages** — Arabic, English, Russian, Hindi, Japanese, Korean and Simplified Chinese,
+  with a fully right-to-left interface for Arabic.
 
-## The parts panel enters values one way
+### Download
 
-Every choice is a menu and a field, never a row of ready buttons: an event's kind is a single
-"Event type" list with one text field under it that says what to type ("Screen name or id", "Link",
-"Phone number" ...), transitions are a list, and alignment is one slider whose badge names the
-position.
-
-## Build from source
+| File | Size | SHA-256 |
+|---|---|---|
+| [`dist/bannaa-studio-1.17.0.apk`](dist/bannaa-studio-1.17.0.apk) | 8,894,522 bytes | `f4eb777025796693bb49afcc96583f691db592fe446ad0f364f70d5dba2d4814` |
+| [`dist/bannaa-studio-1.16.0.apk`](dist/bannaa-studio-1.16.0.apk) | 8,822,438 bytes | `2bc685e90234fd4bb8d9db50c09f6c25c28a705447a61ace2ebef2260b8a17c0` |
 
 ```bash
-export ANDROID_HOME=$HOME/android-sdk      # platform 36 and build-tools 36
+sha256sum bannaa-studio-1.17.0.apk
+# f4eb777025796693bb49afcc96583f691db592fe446ad0f364f70d5dba2d4814
+```
+
+> Updating over an installed copy works when the signing key matches. No signing key is stored in
+> this repository.
+
+### Build from source
+
+You need **JDK 17** and an **Android SDK** with `platforms;android-36` and `build-tools;36.0.0`.
+
+```bash
+export ANDROID_HOME=$HOME/android-sdk
 cd android
-./gradlew :app:assembleDebug                # debug APK
-./gradlew :app:assembleRelease              # R8 + shrunkResources
-./gradlew :app:testDebugUnitTest            # 266 tests, 0 failures
+./gradlew :app:testDebugUnitTest     # tests
+./gradlew :app:assembleDebug         # a debug APK
+./gradlew :app:assembleRelease       # R8 + shrunk resources, signed if keystore.properties exists
 ```
 
-The release build signs with `keystore.properties` at `android/` (see `app/build.gradle.kts`); without
-it the debug key is used.
+Signing: `android/keystore.properties` (git-ignored) or `M3E_KEYSTORE`, `M3E_STORE_PASSWORD`,
+`M3E_KEY_PASSWORD`. Without a key the debug key is used, for testing only.
 
-## الشفرة المصدرية (Source map)
-
-كل شيء هنا مكتوب بـ Kotlin وCompose. المُصيِّر الذي تراه على اللوحة هو نفسه الذي يرسم مصغّرات
-المشاريع، وهو نفسه الذي يُترجم إلى dex داخل الـ APK الذي يبنيه التطبيق لنفسه.
+### Repository layout
 
 ```
-bannaa-studio/
-├── android/
-│   ├── app/                      التطبيق: الواجهة، النموذج، وباني الـ APK
-│   │   ├── src/main/kotlin/ai/m3ecanvas/
-│   │   │   ├── MainActivity.kt    نقطة الدخول الوحيدة
-│   │   │   ├── core/              النموذج والثيم والترجمة والموجّه — بلا Compose
-│   │   │   ├── data/              التخزين، ملفات المشاريع، المساعد، MCP
-│   │   │   ├── ui/                كل بكسل: App، AppModel، ثم المجلدات التالية
-│   │   │   │   ├── canvas/        اللوحة (سحب، تحديد، خطوط إرشاد) والمُصيِّر
-│   │   │   │   ├── screens/       المشاريع، المصمم، المعاينة، الإعدادات، اللوحات
-│   │   │   │   ├── components/    الأزرار الكبسولية، الحقول، البطاقات، الحوارات
-│   │   │   │   ├── editor/        محرّر الأكواد ومُلوِّن النصّ
-│   │   │   │   └── theme/         تحويل رموز الثيم إلى ألوان وأنماط
-│   │   │   ├── build/             بناء APK داخل الجهاز (aapt2، dex، توقيع)
-│   │   │   │   └── apk/           Axml، Arsc، Png، Manifest — بصيغة ثنائية بخط اليد
-│   │   │   └── install/           تنصيب الناتج على الجهاز
-│   │   ├── src/main/res/          الموارد: الأيقونة، القيم، values-ar
-│   │   └── src/test/              الاختبارات: 266 اختبارًا
-│   ├── runtime/                   المُصيِّر الذي يحمله الـ APK المولَّد داخل التطبيق
-│   ├── macrobenchmark/            قياس الإقلاع والملف الأساسي
-│   └── BUILD.md                   كيف يُبنى APK على الجهاز، خطوة بخطوة
-├── .github/                       قوالب المشكلات وطلب السحب
-├── PARITY.md                      بند بند: ما أُثبت أنه يعمل، وما لم يُختبر
-├── STATUS.md                      سجل الجولات: ما فُعل وما تأجّل
-├── CONTRIBUTING.md                كيف تساهم
-└── LICENSE · NOTICE
+bannaa-studio-v2/
+├── android/                 the app itself — only changed on explicit request
+│   ├── app/                 UI, model, and the APK builder
+│   ├── runtime/             the code shipped inside every APK the studio builds
+│   ├── macrobenchmark/      startup and baseline-profile measurement
+│   └── BUILD.md             how an APK is built on the phone, step by step
+├── dist/                    ready-made APK files and their checksums
+├── assets/branding/         logo, banner, social preview
+├── docs/                    architecture, releases, branches, FAQ, verification
+├── .github/                 workflows, Dependabot, CODEOWNERS, templates
+├── SECURITY.md              security policy and reporting
+├── CONTRIBUTING.md          how to contribute
+├── SUPPORT.md               official links and support
+├── PARITY.md                item by item: what is proven, what is untested
+└── LICENSE · NOTICE         MIT licence and source notices
 ```
 
-| المجلد | ما فيه | ابدأ القراءة من |
-|---|---|---|
-| [`core/`](android/app/src/main/kotlin/ai/m3ecanvas/core) | النموذج (`Doc`، `Frame`، `Group`، `Item`)، رموز الثيم، الموجّه، الترجمة بخمس لغات، الترتيب التلقائي. لا يعرف شيئًا عن Compose. | [`Model.kt`](android/app/src/main/kotlin/ai/m3ecanvas/core/Model.kt) · [`I18n.kt`](android/app/src/main/kotlin/ai/m3ecanvas/core/I18n.kt) · [`Prompt.kt`](android/app/src/main/kotlin/ai/m3ecanvas/core/Prompt.kt) |
-| [`data/`](android/app/src/main/kotlin/ai/m3ecanvas/data) | الحفظ المحلي، حزمة المشروع (استيراد/تصدير)، عميل المساعد، بروتوكول MCP، OAuth. | [`Store.kt`](android/app/src/main/kotlin/ai/m3ecanvas/data/Store.kt) · [`AiClient.kt`](android/app/src/main/kotlin/ai/m3ecanvas/data/AiClient.kt) |
-| [`ui/`](android/app/src/main/kotlin/ai/m3ecanvas/ui) | [`App.kt`](android/app/src/main/kotlin/ai/m3ecanvas/ui/App.kt) التنقّل، و[`AppModel.kt`](android/app/src/main/kotlin/ai/m3ecanvas/ui/AppModel.kt) كل حالة التطبيق وأوامرها. | [`AppModel.kt`](android/app/src/main/kotlin/ai/m3ecanvas/ui/AppModel.kt) |
-| [`ui/canvas/`](android/app/src/main/kotlin/ai/m3ecanvas/ui/canvas) | اللوحة والإيماءات وحدود التحديد، و[`Renderer.kt`](android/app/src/main/kotlin/ai/m3ecanvas/ui/canvas/Renderer.kt) الذي يرسم المكوّنات الثلاثين. | [`Renderer.kt`](android/app/src/main/kotlin/ai/m3ecanvas/ui/canvas/Renderer.kt) |
-| [`ui/screens/`](android/app/src/main/kotlin/ai/m3ecanvas/ui/screens) | الشاشات الخمس ولوحات المصمم (المكوّنات، الطبقات، الثيم، الخصائص، الموجّه). | [`DesignerScreen.kt`](android/app/src/main/kotlin/ai/m3ecanvas/ui/screens/DesignerScreen.kt) · [`Inspector.kt`](android/app/src/main/kotlin/ai/m3ecanvas/ui/screens/Inspector.kt) |
-| [`ui/components/`](android/app/src/main/kotlin/ai/m3ecanvas/ui/components) | الأزرار والحقول والحوارات المشتركة — كل ما يلمسه الإصبع. | [`Common.kt`](android/app/src/main/kotlin/ai/m3ecanvas/ui/components/Common.kt) · [`Controls.kt`](android/app/src/main/kotlin/ai/m3ecanvas/ui/components/Controls.kt) |
-| [`ui/editor/`](android/app/src/main/kotlin/ai/m3ecanvas/ui/editor) | محرّر الأكواد: الأسطر، الأرقام، التلوين. | [`CodeText.kt`](android/app/src/main/kotlin/ai/m3ecanvas/ui/editor/CodeText.kt) |
-| [`ui/theme/`](android/app/src/main/kotlin/ai/m3ecanvas/ui/theme) | من الرمز (`primary`) إلى اللون، والزوايا، والحركة. | [`Theme.kt`](android/app/src/main/kotlin/ai/m3ecanvas/ui/theme/Theme.kt) |
-| [`build/`](android/app/src/main/kotlin/ai/m3ecanvas/build) | بناء APK داخل الجهاز: dex عبر D8، ثم [`apk/`](android/app/src/main/kotlin/ai/m3ecanvas/build/apk) لتوليد Axml وArsc وPng والتوقيع. | [`BuildEngine.kt`](android/app/src/main/kotlin/ai/m3ecanvas/build/BuildEngine.kt) · [`apk/ApkAssembler.kt`](android/app/src/main/kotlin/ai/m3ecanvas/build/apk/ApkAssembler.kt) |
-| [`install/`](android/app/src/main/kotlin/ai/m3ecanvas/install) | تسليم الـ APK إلى مدير الحزم. | [`ApkInstaller.kt`](android/app/src/main/kotlin/ai/m3ecanvas/install/ApkInstaller.kt) |
-| [`res/`](android/app/src/main/res) | الأيقونة والقيم، ومجلد `values-ar` للنصوص التي يقرأها أندرويد نفسه. | — |
-| [`src/test/`](android/app/src/test/kotlin/ai/m3ecanvas) | 266 اختبارًا: واجهة تُضغط فعلًا، ومصيّر يُقارن بالصور، وبناء APK يُقرأ مرة أخرى. | [`PantryTest.kt`](android/app/src/test/kotlin/ai/m3ecanvas/PantryTest.kt) · [`SnapTest.kt`](android/app/src/test/kotlin/ai/m3ecanvas/SnapTest.kt) |
-| [`runtime/`](android/runtime) | نسخة المُصيِّر التي تُشحن داخل الـ APK المولَّد، فتعمل بلا التطبيق. | [`DesignView.kt`](android/runtime/src/main/kotlin/ai/m3ecanvas/runtime/DesignView.kt) |
-| [`macrobenchmark/`](android/macrobenchmark) | قياس زمن الإقلاع والملف الأساسي. | — |
+The detailed file map — every folder and where to start reading — is in
+[docs/SOURCE-MAP.md](docs/SOURCE-MAP.md).
 
-## Licence
+### Documentation
 
-MIT — see `LICENSE` and `NOTICE`.
+| File | What is in it |
+|---|---|
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | modules, data flow, non-negotiable rules |
+| [docs/SOURCE-MAP.md](docs/SOURCE-MAP.md) | the code map: every folder and its entry point |
+| [docs/RELEASES.md](docs/RELEASES.md) | versions, checksums, how a release is cut |
+| [docs/BRANCHES.md](docs/BRANCHES.md) | branch and tag policy |
+| [docs/FAQ.md](docs/FAQ.md) | download, install and build questions |
+| [docs/VERIFICATION.md](docs/VERIFICATION.md) | verification record and file checksums |
+| [android/README.md](android/README.md) | the detailed source map |
+| [android/BUILD.md](android/BUILD.md) | how an APK is built on the device |
+| [PARITY.md](PARITY.md) | what is proven and what is untested |
+
+### Security
+
+Report vulnerabilities privately, never in a public issue: [SECURITY.md](SECURITY.md). No keys or
+passwords live in this repository, its history, or its documentation.
+
+### Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). The most
+important rule there: **say what you did not test.** An untested item is stated, never hidden.
+
+### Provenance
+
+This repository is an independent copy of the Bannaa Studio project, created to preserve and develop
+the app. The original repository is kept exactly as it was; nothing here writes to it.
+
+### Licence
+
+MIT — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+---
+
+## Official Links & Support — روابطنا والدعم
+
+<div dir="rtl">
+
+**المطوّر: أبو محمد مصطفى**
+
+| القناة | الرابط |
+|---|---|
+| 📧 البريد الإلكتروني | [mwings740@gmail.com](mailto:mwings740@gmail.com) |
+| 📣 قناة التحديثات الرسمية | [t.me/SourceForging](https://t.me/SourceForging) |
+| 💬 قناة تيليجرام | [t.me/+SiOMr4JAU8thZDFk](https://t.me/+SiOMr4JAU8thZDFk) |
+| 🛟 مجموعة الدعم | [t.me/+ZXt8aHvs5ok2ZjM0](https://t.me/+ZXt8aHvs5ok2ZjM0) |
+| 📘 فيسبوك | [صفحة المشروع](https://www.facebook.com/share/1DuqpyXuTa/) |
+| 💳 شام كاش | `963793dbb5e910b81683981b2c8fd9f6` |
+
+</div>
+
+**Developer: Abu Mohammad Mustafa (أبو محمد مصطفى)**
+
+| Channel | Link |
+|---|---|
+| 📧 Email | [mwings740@gmail.com](mailto:mwings740@gmail.com) |
+| 📣 Official updates channel | [t.me/SourceForging](https://t.me/SourceForging) |
+| 💬 Telegram channel | [t.me/+SiOMr4JAU8thZDFk](https://t.me/+SiOMr4JAU8thZDFk) |
+| 🛟 Support group | [t.me/+ZXt8aHvs5ok2ZjM0](https://t.me/+ZXt8aHvs5ok2ZjM0) |
+| 📘 Facebook | [Project page](https://www.facebook.com/share/1DuqpyXuTa/) |
+| 💳 Sham Cash | `963793dbb5e910b81683981b2c8fd9f6` |
+
+<p align="center">
+  <sub>Bannaa Studio · بنّاء ستوديو — MIT · made for the phone, on the phone.</sub>
+</p>

@@ -1,0 +1,235 @@
+# سجل التحقق · Verification record
+
+<div dir="rtl">
+
+## ما هذا الملف
+
+سجل لما نُفِّذ فعلًا عند إنشاء هذه النسخة المستقلة، بأرقامه ونتائجه، وبما لم يُنفَّذ بعد. القاعدة
+هنا: لا يُكتب «نجح» لشيء لم يُشغَّل.
+
+## 1. المصدر
+
+| الحقل | القيمة |
+|---|---|
+| المستودع | `write2mustaf-cpu/bannaa-studio` |
+| الفرع | `main` |
+| الالتزام | `3a0f609d5631f92aafc823d7efe0f898a9071256` |
+| الوسم | `v1.17.0` |
+| التاريخ | 2026-12-31 |
+
+قُرئ المصدر للقراءة فقط: استُنسخ نسخة مرآة كاملة (`git clone --mirror`) ونسخة عمل منفصلة، ولم
+تُنفَّذ فيه أي عملية كتابة.
+
+## 2. تطابق الملفات — SHA-256
+
+قُورنت بصمات كل ملفات التطبيق بين المصدر والنسخة:
+
+```
+git ls-files android dist | sort | xargs sha256sum
+```
+
+| النتيجة | القيمة |
+|---|---|
+| ملفات مقارَنة | **257** |
+| ملفات مختلفة | **0** |
+| ملفات ناقصة | **0** |
+| ملفات زائدة داخل `android/` و`dist/` | **0** |
+
+الملفات نفسها محفوظة في هذا المستودع لتُعاد المقارنة في أي وقت:
+
+```bash
+sha256sum -c docs/verification/app-files.sha256   # 254 ملفًا داخل android/
+sha256sum -c docs/verification/artifacts.sha256   # dist/ — الـ APK وصفحة التنزيل
+```
+
+## 3. الاختبارات — نُفِّذت فعلًا
+
+```
+cd android
+./gradlew :app:testDebugUnitTest
+```
+
+| النتيجة | القيمة |
+|---|---|
+| الاختبارات | **324** |
+| الفشل | **0** |
+| الأخطاء | **0** |
+| المتخطّاة | 27 |
+| أصناف الاختبار | 63 |
+| الزمن | 1m 18s (بعد تنزيل الاعتماديات) |
+| الحالة | `BUILD SUCCESSFUL` |
+
+> ملاحظة صادقة: المحاولة الأولى فشلت قبل تشغيل أي اختبار، لأن Robolectric لم يستطع تنزيل
+> `android-all-instrumented` من Maven في بيئة البناء (انقطاع في التنزيل). بعد التحقق من سلامة
+> الملفين المنزَّلين بمقارنة SHA-512، نجحت إعادة التشغيل كاملة. العطل كان في الشبكة لا في الشيفرة.
+
+## 4. البناء — نُفِّذ فعلًا
+
+```
+./gradlew :app:assembleDebug
+```
+
+| النتيجة | القيمة |
+|---|---|
+| الحالة | `BUILD SUCCESSFUL` in 1m 41s |
+| الحجم | 75,581,560 بايت (تصحيح غير مصغَّر — المتوقع) |
+| `aapt2 dump badging` | `ai.m3ecanvas.app.debug` · versionCode 29 · versionName 1.17.0 · minSdk 29 · targetSdk 36 · compileSdk 36 |
+| المدخلات الإلزامية | `AndroidManifest.xml` · `classes.dex` · `resources.arsc` — موجودة |
+
+لم يُبنَ إصدار `release` موقّع: مفتاح المتجر غير موجود في بيئة البناء، ولا يجوز اختراعه.
+
+## 5. الروابط والتوثيق
+
+| النتيجة | القيمة |
+|---|---|
+| ملفات Markdown | 18 |
+| روابط محلية مفحوصة | 113 |
+| روابط خارجية | 32 |
+| روابط محلية مكسورة | **0** |
+
+الأداة تفكّ الروابط النسبية من مكان كل ملف، وتتحقق من وجود الملف الهدف، ومن وجود العنوان داخل
+الملف الهدف (`#anchor`).
+
+## 6. الأسرار
+
+| الفحص | النتيجة |
+|---|---|
+| أنماط مفاتيح (`ghp_`, `github_pat_`, `ghu_`, `AKIA`, `AIza`, `sk-`, مفاتيح خاصة PEM, `xox*-`) | لا شيء |
+| ملفات توقيع (`*.jks`, `*.keystore`, `keystore.properties`) | غير متتبَّعة |
+| `.gitignore` | يغطي `android/keystore.properties` و`*.jks` و`*.keystore` و`*.p12` و`*.pfx` |
+| كلمات المرور في الاختبارات | `secret123` في اختبارات فقط — كلمة اختبار لا سرّ |
+
+## 7. ما لم يُتحقق منه بعد
+
+يُذكر صراحةً، ولا يُدّعى:
+
+| البند | السبب |
+|---|---|
+| تشغيل GitHub Actions (CI، CodeQL، Dependency review) | يحتاج المستودع على GitHub؛ لم يُنشأ بعد. الملفات جاهزة ومكتوبة، والفحوص نفسها نُفِّذت محليًا |
+| حماية الفرع وإعدادات المستودع | تُطبَّق بأمر واحد عبر `scripts/setup-repo-settings.sh` بعد إنشاء المستودع |
+| Secret scanning وPush Protection على GitHub | إعداد خدمة، لا إعداد ملف |
+| بناء `release` موقّع | لا مفتاح توقيع في بيئة البناء |
+| لقطات شاشة للتطبيق | لا توجد لقطات في المصدر، ولم تُختلق. الشعار المرسوم مشتق من أيقونة التطبيق الحقيقية |
+
+## 8. إعادة التنفيذ
+
+```bash
+git clone https://github.com/write2mustaf-cpu/bannaa-studio-v2.git
+cd bannaa-studio-v2
+sha256sum -c docs/verification/app-files.sha256
+cd android && ./gradlew :app:testDebugUnitTest && ./gradlew :app:assembleDebug
+```
+
+</div>
+
+---
+
+## English
+
+### What this file is
+
+A record of what was actually executed when this independent copy was created, with numbers and
+results, and of what has not been run yet. The rule: nothing is called "passed" unless it ran.
+
+### 1. Source
+
+| Field | Value |
+|---|---|
+| Repository | `write2mustaf-cpu/bannaa-studio` |
+| Branch | `main` |
+| Commit | `3a0f609d5631f92aafc823d7efe0f898a9071256` |
+| Tag | `v1.17.0` |
+| Date | 2026-12-31 |
+
+The source was read only: a full mirror clone and a separate working copy were made, and no write
+operation was performed on it.
+
+### 2. File equality — SHA-256
+
+Every app file was hashed on both sides and compared
+(`git ls-files android dist | sort | xargs sha256sum`).
+
+| Result | Value |
+|---|---|
+| Files compared | **257** |
+| Different | **0** |
+| Missing | **0** |
+| Extra inside `android/` and `dist/` | **0** |
+
+The hashes are stored in this repository so the comparison can be repeated at any time:
+
+```bash
+sha256sum -c docs/verification/app-files.sha256   # 254 files under android/
+sha256sum -c docs/verification/artifacts.sha256   # dist/ — the APKs and the download page
+```
+
+### 3. Tests — actually run
+
+| Result | Value |
+|---|---|
+| Tests | **324** |
+| Failures | **0** |
+| Errors | **0** |
+| Skipped | 27 |
+| Test classes | 63 |
+| Time | 1m 18s after dependency download |
+| Status | `BUILD SUCCESSFUL` |
+
+> Honest note: the first attempt failed before any test ran, because Robolectric could not download
+> `android-all-instrumented` from Maven in the build environment (a truncated transfer). After
+> verifying both downloaded jars against their SHA-512, the rerun passed completely. The fault was in
+> the network, not in the code.
+
+### 4. Build — actually run
+
+| Result | Value |
+|---|---|
+| Status | `BUILD SUCCESSFUL` in 1m 41s |
+| Size | 75,581,560 bytes (unshrunk debug — expected) |
+| `aapt2 dump badging` | `ai.m3ecanvas.app.debug` · versionCode 29 · versionName 1.17.0 · minSdk 29 · targetSdk 36 · compileSdk 36 |
+| Required entries | `AndroidManifest.xml` · `classes.dex` · `resources.arsc` — present |
+
+A signed `release` build was **not** produced: the store key is not present in the build
+environment, and inventing one is not acceptable.
+
+### 5. Links and documentation
+
+| Result | Value |
+|---|---|
+| Markdown files | 18 |
+| Local links checked | 113 |
+| External links | 32 |
+| Broken local links | **0** |
+
+The checker resolves relative links from each file's own location, checks the target exists, and
+checks that `#anchor` targets exist as headings in the target file.
+
+### 6. Secrets
+
+| Check | Result |
+|---|---|
+| Key patterns (`ghp_`, `github_pat_`, `ghu_`, `AKIA`, `AIza`, `sk-`, PEM private keys, `xox*-`) | none |
+| Signing files (`*.jks`, `*.keystore`, `keystore.properties`) | not tracked |
+| `.gitignore` | covers `android/keystore.properties`, `*.jks`, `*.keystore`, `*.p12`, `*.pfx` |
+| Passwords in tests | `secret123` in tests only — a test value, not a secret |
+
+### 7. Not verified yet
+
+Stated plainly, not claimed:
+
+| Item | Reason |
+|---|---|
+| GitHub Actions runs (CI, CodeQL, dependency review) | needs the repository on GitHub; it does not exist yet. The workflow files are ready and the same commands were run locally |
+| Branch protection and repository settings | applied by one command, `scripts/setup-repo-settings.sh`, once the repository exists |
+| Secret scanning and push protection on GitHub | a service setting, not a file |
+| Signed `release` build | no signing key in the build environment |
+| App screenshots | none exist in the source, and none were invented; the drawn logo is derived from the app's real launcher icon |
+
+### 8. Reproduce
+
+```bash
+git clone https://github.com/write2mustaf-cpu/bannaa-studio-v2.git
+cd bannaa-studio-v2
+sha256sum -c docs/verification/app-files.sha256
+cd android && ./gradlew :app:testDebugUnitTest && ./gradlew :app:assembleDebug
+```
