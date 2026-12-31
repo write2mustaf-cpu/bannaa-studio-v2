@@ -1,0 +1,107 @@
+name: Release
+
+# Builds a signed APK and attaches it to an existing tag. It does nothing at all
+# until the signing key exists as a repository secret — and it says so instead of
+# producing a debug-signed file that looks like a release.
+#
+# Secrets (Settings -> Secrets and variables -> Actions):
+#   M3E_KEYSTORE_BASE64   the .jks file, base64-encoded
+#   M3E_STORE_PASSWORD    the store password
+#   M3E_KEY_PASSWORD      the key password
+#
+# The Gradle script already reads M3E_KEYSTORE, M3E_STORE_PASSWORD and
+# M3E_KEY_PASSWORD from the environment, so no keystore.properties is written here.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to build and attach the APK to'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  signed-apk:
+    name: signed apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-36 build-tools;36.0.0 platform-tools'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Is a signing key configured?
+        id: key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.M3E_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=No signing key::M3E_KEYSTORE_BASE64 is not set. No APK is built and no release asset is uploaded. See docs/RELEASES.md."
+          fi
+
+      - name: Build the release APK
+        if: steps.key.outputs.present == 'true'
+        working-directory: android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.M3E_KEYSTORE_BASE64 }}
+          M3E_STORE_PASSWORD: ${{ secrets.M3E_STORE_PASSWORD }}
+          M3E_KEY_PASSWORD: ${{ secrets.M3E_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          export M3E_KEYSTORE="$RUNNER_TEMP/release.jks"
+          ./gradlew --no-daemon --console=plain :app:assembleRelease
+          rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Prove which key signed it
+        if: steps.key.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          apk=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          echo "apk: $apk"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$apk"
+          sha256sum "$apk"
+          if "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$apk" | grep -qi 'CN=Android Debug'; then
+            echo "::error title=Debug key::The APK is signed with the debug key, not the release key."
+            exit 1
+          fi
+
+      - name: Attach it to the release
+        if: steps.key.outputs.present == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
+        run: |
+          set -euo pipefail
+          apk=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          gh release view "$TAG" >/dev/null 2>&1 \
+            || gh release create "$TAG" --title "$TAG" --notes "Built by the Release workflow."
+          gh release upload "$TAG" "$apk" --clobber
+          gh release view "$TAG" --json assets --jq '.assets[].name'

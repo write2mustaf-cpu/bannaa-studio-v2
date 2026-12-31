@@ -39,3 +39,8 @@ updates:
       - github-actions
     commit-message:
       prefix: ci
+    groups:
+      # Five action bumps a week is five reviews for the same decision. One PR.
+      actions:
+        patterns:
+          - '*'

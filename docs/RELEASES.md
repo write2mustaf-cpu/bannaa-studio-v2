@@ -68,6 +68,21 @@ EOF
 5. وسم: `git tag -s vX.Y.Z && git push origin vX.Y.Z`.
 6. أنشئ صفحة إصدار، وأرفق الـ APK، وأعلن في [قناة التحديثات](https://t.me/SourceForging).
 
+### البناء الآلي للتوقيع
+
+`.github/workflows/release.yml` يبني APK موقّعًا عند دفع وسم `v*` ويرفعه إلى صفحة الإصدار. يحتاج
+ثلاثة أسرار في `Settings → Secrets and variables → Actions`:
+
+| السرّ | ما هو |
+|---|---|
+| `M3E_KEYSTORE_BASE64` | ملف `.jks` مُرمَّزًا بـ base64 (`base64 -w0 release.jks`) |
+| `M3E_STORE_PASSWORD` | كلمة سر المخزن |
+| `M3E_KEY_PASSWORD` | كلمة سر المفتاح |
+
+**بلا هذه الأسرار لا يبني السير العمل شيئًا**، ويُظهر تحذيرًا واضحًا بدلًا من إنتاج ملف موقّع
+بمفتاح التصحيح يوهم بأنه إصدار. وإن بُني الملف، يتحقق السير من الشهادة ويفشل إن كانت شهادة تصحيح.
+لا تُكتب أي كلمة سر في ملف داخل المستودع.
+
 </div>
 
 ---
@@ -107,6 +122,21 @@ sha256sum -c <<'EOF'
 f4eb777025796693bb49afcc96583f691db592fe446ad0f364f70d5dba2d4814  bannaa-studio-1.17.0.apk
 EOF
 ```
+
+### The automated signed build
+
+`.github/workflows/release.yml` builds a signed APK when a `v*` tag is pushed, and attaches it to the
+release page. It needs three repository secrets (`Settings → Secrets and variables → Actions`):
+
+| Secret | What it is |
+|---|---|
+| `M3E_KEYSTORE_BASE64` | the `.jks` file, base64-encoded (`base64 -w0 release.jks`) |
+| `M3E_STORE_PASSWORD` | the store password |
+| `M3E_KEY_PASSWORD` | the key password |
+
+**Without them the workflow builds nothing**, and prints a clear warning rather than producing a
+debug-signed file that looks like a release. When it does build, it verifies the certificate and
+fails if the signer is the debug key. No password is ever written into a file in this repository.
 
 ### Tag history
 
