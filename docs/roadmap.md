@@ -30,6 +30,7 @@ from the maintainer.
 | Accounts, sign-in, sync | there is nothing to sync and nothing to sign into; adding a login adds an attack surface and a reason to collect data |
 | Analytics, crash reporting, advertising identifiers | the privacy table in [features.md](features.md) is a claim the code keeps, and telemetry would break it |
 | A WebView, or a web build of the designer | the studio is native; a web shell would be a different product |
+| A second documentation site (GitHub Pages) | the markdown already renders on GitHub; a second copy is a second thing to keep in sync, and its links would break differently |
 | Feature claims without a test or a device run | [verification.md](verification.md) records what was proven; a claim without evidence is how projects lie |
 
 ## How to change this list
