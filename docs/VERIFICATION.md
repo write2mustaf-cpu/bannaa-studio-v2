@@ -99,15 +99,18 @@ cd android
 | `.gitignore` | يغطي `android/keystore.properties` و`*.jks` و`*.keystore` و`*.p12` و`*.pfx` |
 | كلمات المرور في الاختبارات | `secret123` في اختبارات فقط — كلمة اختبار لا سرّ |
 
-## 7. ما لم يُتحقق منه بعد
+## 7. حالة البنود التي تحتاج خدمة أو مفتاحًا
 
-يُذكر صراحةً، ولا يُدّعى:
+تُذكر كما هي، ولا يُدّعى ما لم يُنفَّذ:
 
-| البند | السبب |
+| البند | الحالة |
 |---|---|
-| تشغيل GitHub Actions (CI، CodeQL، Dependency review) | يحتاج المستودع على GitHub؛ لم يُنشأ بعد. الملفات جاهزة ومكتوبة، والفحوص نفسها نُفِّذت محليًا |
-| حماية الفرع وإعدادات المستودع | تُطبَّق بأمر واحد عبر `scripts/setup-repo-settings.sh` بعد إنشاء المستودع |
-| Secret scanning وPush Protection على GitHub | إعداد خدمة، لا إعداد ملف |
+| المستودع على GitHub | أُنشئ: `write2mustaf-cpu/bannaa-studio-v2` (2026-12-31) |
+| حماية `main` وإعدادات المستودع | طُبِّقت عبر `scripts/setup-repo-settings.sh` — كل خطواته نجحت |
+| Secret scanning وPush Protection | مُفعَّلتان على المستودع |
+| Dependabot alerts + الإصلاح التلقائي | مُفعَّلان |
+| الإبلاغ الخاص عن الثغرات | مُفعَّل |
+| تشغيل GitHub Actions (CI، CodeQL، Dependency review) | الملفات مرفوعة؛ النتيجة تُقرأ من صفحة Actions بعد أول تشغيل، ولا تُعلَن قبل ذلك |
 | بناء `release` موقّع | لا مفتاح توقيع في بيئة البناء |
 | لقطات شاشة للتطبيق | لا توجد لقطات في المصدر، ولم تُختلق. الشعار المرسوم مشتق من أيقونة التطبيق الحقيقية |
 
@@ -213,15 +216,18 @@ checks that `#anchor` targets exist as headings in the target file.
 | `.gitignore` | covers `android/keystore.properties`, `*.jks`, `*.keystore`, `*.p12`, `*.pfx` |
 | Passwords in tests | `secret123` in tests only — a test value, not a secret |
 
-### 7. Not verified yet
+### 7. Items that need a service or a key
 
-Stated plainly, not claimed:
+Stated as they are; nothing is claimed that was not done:
 
-| Item | Reason |
+| Item | State |
 |---|---|
-| GitHub Actions runs (CI, CodeQL, dependency review) | needs the repository on GitHub; it does not exist yet. The workflow files are ready and the same commands were run locally |
-| Branch protection and repository settings | applied by one command, `scripts/setup-repo-settings.sh`, once the repository exists |
-| Secret scanning and push protection on GitHub | a service setting, not a file |
+| The repository on GitHub | created: `write2mustaf-cpu/bannaa-studio-v2` (2026-12-31) |
+| `main` protection and repository settings | applied by `scripts/setup-repo-settings.sh`; every step reported ok |
+| Secret scanning and push protection | enabled on the repository |
+| Dependabot alerts and automated fixes | enabled |
+| Private vulnerability reporting | enabled |
+| GitHub Actions runs (CI, CodeQL, dependency review) | the files are pushed; results are read from the Actions page after the first run and are not claimed before that |
 | Signed `release` build | no signing key in the build environment |
 | App screenshots | none exist in the source, and none were invented; the drawn logo is derived from the app's real launcher icon |
 
