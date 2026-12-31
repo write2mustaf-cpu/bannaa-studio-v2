@@ -296,6 +296,7 @@ bannaa-studio-v2/
 | [docs/usage.md](docs/usage.md) | the walkthrough: empty phone to installed APK |
 | [docs/screenshots.md](docs/screenshots.md) | the gallery: 26 images of the real interface |
 | [docs/roadmap.md](docs/roadmap.md) | what is next, what is refused, and why |
+| [docs/dependencies.md](docs/dependencies.md) | Dependabot updates, and why they wait |
 | [docs/installation.md](docs/installation.md) | install, requirements, permissions, first run |
 | [docs/building.md](docs/building.md) | build, sign and verify from source |
 | [docs/architecture.md](docs/architecture.md) | modules, data flow, non-negotiable rules |

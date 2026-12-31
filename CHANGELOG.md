@@ -53,6 +53,7 @@ repository only; no file under `android/` or `dist/` is touched.
 | 2026-12-31 | docs: a usage walkthrough and a roadmap that says what is refused |
 | 2026-12-31 | ci: the actions group moved to its current majors — checkout v7, setup-java v6, codeql v4 |
 | 2026-12-31 | ci: a manual Screenshots workflow, so the gallery can be rebuilt without a local JDK |
+| 2026-12-31 | docs: what Dependabot proposes, and why six updates are held
 
 ## How a release is recorded · كيف يُسجَّل إصدار
 
