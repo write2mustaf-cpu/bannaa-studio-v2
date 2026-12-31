@@ -4,13 +4,13 @@
 
 كل صفّ في هذا الجدول **نصّ رسالة الالتزام كما هي** في تاريخ Git، لا صياغة جديدة. هذا مقصود:
 السجل يجب أن يطابق ما جرى، لا أن يجمّله. التفاصيل البند-بند لما يعمل فعلًا في
-[`PARITY.md`](PARITY.md)، والبصمات في [`docs/RELEASES.md`](docs/RELEASES.md).
+[`PARITY.md`](PARITY.md)، والبصمات في [`docs/releases.md`](docs/releases.md).
 
 </div>
 
 Every row below is the **verbatim commit subject** from the history, not a rewrite. That is
 deliberate: a changelog should match what happened, not flatter it. For item-by-item status see
-[`PARITY.md`](PARITY.md); for checksums see [`docs/RELEASES.md`](docs/RELEASES.md).
+[`PARITY.md`](PARITY.md); for checksums see [`docs/releases.md`](docs/releases.md).
 
 ## The app · التطبيق
 
@@ -47,6 +47,8 @@ repository only; no file under `android/` or `dist/` is touched.
 | 2026-12-31 | ci: least-privilege workflows, Dependabot, and a script for the repo settings |
 | 2026-12-31 | fix: use curl's own stdin flag, and record the settings that were applied |
 | 2026-12-31 | chore: verification scripts, docs check, funding links, editor and attribute files |
+| 2026-12-31 | ci: a signed release workflow that refuses the debug key, and grouped Dependabot |
+| 2026-12-31 | docs: an English front page with badges, a documentation index, and a screenshots folder that says it is empty |
 
 ## How a release is recorded · كيف يُسجَّل إصدار
 

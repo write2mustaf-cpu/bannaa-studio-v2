@@ -62,5 +62,5 @@ bannaa-studio-v2/
 ## English
 
 Every folder and what it holds, with the file to start from. The same map, shorter, is in
-[`ARCHITECTURE.md`](ARCHITECTURE.md); the app-level version is in
+[`architecture.md`](architecture.md); the app-level version is in
 [`android/README.md`](../android/README.md).

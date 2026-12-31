@@ -22,8 +22,8 @@
 
 ## قبل أن تسأل
 
-1. اقرأ [README](README.md) و[الأسئلة الشائعة في التوثيق](docs/FAQ.md).
-2. تأكد أنك على آخر إصدار: [الإصدارات](docs/RELEASES.md).
+1. اقرأ [README](README.md) و[الأسئلة الشائعة في التوثيق](docs/faq.md).
+2. تأكد أنك على آخر إصدار: [الإصدارات](docs/releases.md).
 3. ابحث في [المشكلات المفتوحة](issues) — قد يكون السؤال مطروحًا.
 
 ## أين أُبلغ عن ماذا
@@ -61,8 +61,8 @@
 
 ### Before asking
 
-1. Read the [README](README.md) and the [FAQ](docs/FAQ.md).
-2. Make sure you run the latest build: [Releases](docs/RELEASES.md).
+1. Read the [README](README.md) and the [FAQ](docs/faq.md).
+2. Make sure you run the latest build: [Releases](docs/releases.md).
 3. Search the [open issues](issues) — your question may already be answered.
 
 ### Where to report what
