@@ -78,6 +78,23 @@ cd android
 
 لم يُبنَ إصدار `release` موقّع: مفتاح المتجر غير موجود في بيئة البناء، ولا يجوز اختراعه.
 
+## 4ب. لقطات الشاشة — رُسمت فعلًا
+
+```
+./gradlew :app:testDebugUnitTest -Dm3e.shots=/tmp/shots \
+  --tests 'ai.m3ecanvas.StoreShots*' --tests 'ai.m3ecanvas.PanelShotsTests'
+```
+
+| النتيجة | القيمة |
+|---|---|
+| الحالة | `BUILD SUCCESSFUL` in 31s |
+| الملفات | 26 ملف PNG |
+| الدقّات | 1236×2196 (هاتف 412dp) · 824×1784 (داكن) · 640×1280 (320dp) · 2520×4482 (تابلت 840dp) |
+| مصدر البكسل | شجرة Compose التي يشغّلها التطبيق، مرسومة إلى bitmap بـ `View.draw` |
+| ما لم يُختبر | سلوك العتاد: اللمس، الحركة، لوحة المفاتيح — يحتاج جهازًا |
+
+التابلت صُغِّر إلى 50% لتخفيف المستودع. الملفات في `assets/screenshots/`.
+
 ## 5. الروابط والتوثيق
 
 | النتيجة | القيمة |
@@ -194,6 +211,23 @@ sha256sum -c docs/verification/artifacts.sha256   # dist/ — the APKs and the d
 
 A signed `release` build was **not** produced: the store key is not present in the build
 environment, and inventing one is not acceptable.
+
+### 4b. Screenshots — actually rendered
+
+```
+./gradlew :app:testDebugUnitTest -Dm3e.shots=/tmp/shots \
+  --tests 'ai.m3ecanvas.StoreShots*' --tests 'ai.m3ecanvas.PanelShotsTests'
+```
+
+| Result | Value |
+|---|---|
+| Status | `BUILD SUCCESSFUL` in 31s |
+| Files | 26 PNG files |
+| Resolutions | 1236×2196 (412dp phone) · 824×1784 (dark) · 640×1280 (320dp) · 2520×4482 (840dp tablet) |
+| Pixel source | the app's Compose tree, drawn into a bitmap with `View.draw` |
+| Not tested | hardware behaviour: touch, animation, keyboard — needs a device |
+
+Tablet renders were scaled to 50% to keep the repository light. Files live in `assets/screenshots/`.
 
 ### 5. Links and documentation
 

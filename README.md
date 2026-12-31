@@ -80,13 +80,27 @@ before telling you the build succeeded.
 
 ## Screenshots
 
-**This repository does not publish screenshots yet, and it will not publish drawings that pretend
-to be them.** The banner and logo above are real: they are derived from the app's own launcher icon.
-A device capture is the only honest way to show the interface, and none has been made yet.
+<p align="center">
+  <a href="docs/screenshots.md"><img src="assets/screenshots/1-projects.png" alt="Projects" width="200"></a>
+  <a href="docs/screenshots.md"><img src="assets/screenshots/2-designer.png" alt="Designer" width="200"></a>
+  <a href="docs/screenshots.md"><img src="assets/screenshots/4-inspector.png" alt="Inspector" width="200"></a>
+  <a href="docs/screenshots.md"><img src="assets/screenshots/7-build.png" alt="Build" width="200"></a>
+</p>
 
-To add them: install the APK, capture the designer, the preview, the inspector and a build log, save
-them into [assets/screenshots/](assets/screenshots/README.md) with descriptive names, and reference
-them here. That folder lists what each capture has to show to be accepted.
+<p align="center">
+  <sub><b>Projects</b> · <b>Designer</b> · <b>Inspector</b> · <b>Build</b> — 26 images in the
+  <a href="docs/screenshots.md">full gallery</a></sub>
+</p>
+
+They are renders of the app's own Compose tree, produced by the app's screenshot tests at real device
+resolutions (1236×2196 for a 412dp phone, 840dp tablet, 320dp narrow phone, light and dark). They are
+not hand-drawn mockups. What a render cannot show is hardware behaviour — touch feedback, animation
+timing, a real keyboard — and for that a device capture is still wanted.
+
+```bash
+cd android && ./gradlew :app:testDebugUnitTest -Dm3e.shots=/tmp/shots \
+  --tests 'ai.m3ecanvas.StoreShots*' --tests 'ai.m3ecanvas.PanelShotsTests'
+```
 
 ## Features
 
@@ -308,9 +322,10 @@ Android 10 (API 29) and newer; `targetSdk 36`.
 Yes, when the signing key matches. No key is kept in this repository, so a build made elsewhere will
 not update over yours.
 
-**Why does the repository not show screenshots?**
-Because none have been captured yet, and a drawing is not a screenshot. See
-[Screenshots](#screenshots).
+**Are the screenshots real?**
+They are renders of the app's own Compose tree at real device resolutions, produced by the app's
+screenshot tests — not drawings. A device capture, which alone can show touch and animation, has not
+been taken yet. See [Screenshots](#screenshots).
 
 More: [docs/faq.md](docs/faq.md).
 
