@@ -274,9 +274,10 @@ bannaa-studio-v2/
 │   ├── macrobenchmark/      startup measurement
 │   └── BUILD.md             how an APK is built on the phone
 ├── dist/                    ready-made APKs and their checksums
+├── examples/temp-mail/      an app built with the builder: signed APK, design, pictures
 ├── assets/branding/         logo, banner, social preview
 ├── docs/                    architecture, features, install, build, FAQ, releases, verification
-├── scripts/                 verify.sh, check-links.py, setup-repo-settings.sh
+├── scripts/                 verify.sh, check-links.py, setup-repo-settings.sh, build-example.sh
 ├── .github/                 workflows, Dependabot, CODEOWNERS, issue and PR templates
 ├── CHANGELOG.md             release history, quoting commit subjects unchanged
 ├── CONTRIBUTING.md          how to contribute
@@ -305,6 +306,7 @@ bannaa-studio-v2/
 | [docs/branches.md](docs/branches.md) | branch and tag policy |
 | [docs/faq.md](docs/faq.md) | download, install, build and behaviour questions |
 | [docs/verification.md](docs/verification.md) | the verification record and file checksums |
+| [examples/temp-mail/](examples/temp-mail/README.md) | an app built with the builder: the signed APK, the design, the pictures, and what was checked |
 | [CHANGELOG.md](CHANGELOG.md) | release history |
 | [android/BUILD.md](android/BUILD.md) | the on-device builder, step by step |
 | [docs/README.ar.md](docs/README.ar.md) | الواجهة العربية للتوثيق |

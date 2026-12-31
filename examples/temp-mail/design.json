@@ -1,0 +1,464 @@
+{
+    "groups": [
+        {
+            "id": "g-05",
+            "x": 0,
+            "y": 0,
+            "items": [
+                {
+                    "id": "i-04",
+                    "kind": "topAppBar",
+                    "label": "Temp Mail",
+                    "icon": "menu",
+                    "icon2": "refresh",
+                    "size": 412,
+                    "size2": 64,
+                    "actions": {
+                        "icon2": {
+                            "to": "f-03",
+                            "transition": "fade"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "id": "g-07",
+            "x": 16,
+            "y": 88,
+            "items": [
+                {
+                    "id": "i-06",
+                    "kind": "card",
+                    "label": "k7f2@tempmail.dev",
+                    "icon": "schedule",
+                    "variant": "tonal",
+                    "supporting": "Expires in 09:41 · tap to manage",
+                    "size": 380,
+                    "noImage": true,
+                    "size2": 124,
+                    "action": {
+                        "to": "f-03"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "g-09",
+            "x": 16,
+            "y": 264,
+            "items": [
+                {
+                    "id": "t-08",
+                    "kind": "text",
+                    "label": "Inbox",
+                    "size": 22,
+                    "bold": true
+                }
+            ]
+        },
+        {
+            "id": "g-13",
+            "x": 16,
+            "y": 316,
+            "axis": "y",
+            "items": [
+                {
+                    "id": "i-10",
+                    "kind": "listItem",
+                    "label": "no-reply@github.com",
+                    "icon": "chat_bubble",
+                    "icon2": "chevron_right",
+                    "supporting": "Your verification code is 481 902",
+                    "size": 380,
+                    "action": {
+                        "to": "f-02",
+                        "transition": "slideLeft"
+                    }
+                },
+                {
+                    "id": "i-11",
+                    "kind": "listItem",
+                    "label": "team@figma.com",
+                    "icon": "chat_bubble",
+                    "icon2": "chevron_right",
+                    "supporting": "Weekly digest · 3 files shared with you",
+                    "size": 380,
+                    "action": {
+                        "to": "f-02",
+                        "transition": "slideLeft"
+                    }
+                },
+                {
+                    "id": "i-12",
+                    "kind": "listItem",
+                    "label": "billing@cloud.dev",
+                    "icon": "chat_bubble",
+                    "icon2": "chevron_right",
+                    "supporting": "Invoice #2041 paid · 12.00 USD",
+                    "size": 380,
+                    "action": {
+                        "to": "f-02",
+                        "transition": "slideLeft"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "g-15",
+            "x": 220,
+            "y": 716,
+            "items": [
+                {
+                    "id": "i-14",
+                    "kind": "extendedFab",
+                    "label": "New address",
+                    "icon": "refresh",
+                    "size2": 56,
+                    "action": {
+                        "to": "f-03",
+                        "transition": "slideUp"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "g-17",
+            "x": 0,
+            "y": 788,
+            "items": [
+                {
+                    "id": "i-16",
+                    "kind": "bottomNav",
+                    "label": "Navigation Bar",
+                    "size": 412,
+                    "tabs": [
+                        {
+                            "icon": "chat_bubble",
+                            "label": "Inbox"
+                        },
+                        {
+                            "icon": "schedule",
+                            "label": "Address"
+                        },
+                        {
+                            "icon": "info",
+                            "label": "How it works"
+                        }
+                    ],
+                    "selected": 0,
+                    "actions": {
+                        "tab:1": {
+                            "to": "f-03"
+                        },
+                        "tab:2": {
+                            "to": "f-03"
+                        },
+                        "tab:0": {
+                            "to": "back"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "id": "g-19",
+            "x": 532,
+            "y": 0,
+            "items": [
+                {
+                    "id": "i-18",
+                    "kind": "topAppBar",
+                    "label": "Verification code",
+                    "icon": "arrow_back",
+                    "icon2": "delete",
+                    "size": 412,
+                    "size2": 64,
+                    "action": {
+                        "to": "back",
+                        "transition": "slideLeft"
+                    },
+                    "actions": {
+                        "icon": {
+                            "to": "back",
+                            "transition": "slideLeft"
+                        },
+                        "icon2": {
+                            "kind": "message",
+                            "message": "Message deleted · it never left the device"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "id": "g-21",
+            "x": 548,
+            "y": 88,
+            "items": [
+                {
+                    "id": "i-20",
+                    "kind": "listItem",
+                    "label": "GitHub",
+                    "icon": "chat_bubble",
+                    "icon2": "chevron_right",
+                    "supporting": "no-reply@github.com · 2 min ago",
+                    "size": 380
+                }
+            ]
+        },
+        {
+            "id": "g-23",
+            "x": 548,
+            "y": 176,
+            "items": [
+                {
+                    "id": "i-22",
+                    "kind": "card",
+                    "label": "Use 481 902 to finish signing in. The code expires in ten minutes.",
+                    "icon": "image",
+                    "variant": "outlined",
+                    "supporting": "",
+                    "size": 380,
+                    "noImage": true,
+                    "size2": 148
+                }
+            ]
+        },
+        {
+            "id": "g-25",
+            "x": 548,
+            "y": 356,
+            "items": [
+                {
+                    "id": "i-24",
+                    "kind": "card",
+                    "label": "481 902",
+                    "icon": "image",
+                    "supporting": "expires in 10 minutes",
+                    "size": 380,
+                    "noImage": true,
+                    "contentAlign": "center",
+                    "size2": 112
+                }
+            ]
+        },
+        {
+            "id": "g-27",
+            "x": 548,
+            "y": 716,
+            "items": [
+                {
+                    "id": "i-26",
+                    "kind": "button",
+                    "label": "Back to inbox",
+                    "icon": "arrow_back",
+                    "variant": "outlined",
+                    "size": 380,
+                    "action": {
+                        "to": "f-01",
+                        "transition": "slideLeft"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "g-29",
+            "x": 1064,
+            "y": 0,
+            "items": [
+                {
+                    "id": "i-28",
+                    "kind": "topAppBar",
+                    "label": "Your address",
+                    "icon": "arrow_back",
+                    "icon2": "more_vert",
+                    "size": 412,
+                    "size2": 64,
+                    "action": {
+                        "to": "back",
+                        "transition": "slideLeft"
+                    },
+                    "actions": {
+                        "icon": {
+                            "to": "back",
+                            "transition": "slideLeft"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "id": "g-31",
+            "x": 1080,
+            "y": 88,
+            "items": [
+                {
+                    "id": "i-30",
+                    "kind": "textField",
+                    "label": "k7f2@tempmail.dev",
+                    "icon": "content_copy",
+                    "variant": "outlined",
+                    "supporting": "Temporary",
+                    "size": 380
+                }
+            ]
+        },
+        {
+            "id": "g-33",
+            "x": 1080,
+            "y": 176,
+            "items": [
+                {
+                    "id": "t-32",
+                    "kind": "text",
+                    "label": "Expires",
+                    "size": 22
+                }
+            ]
+        },
+        {
+            "id": "g-35",
+            "x": 1212,
+            "y": 208,
+            "items": [
+                {
+                    "id": "t-34",
+                    "kind": "text",
+                    "label": "09:41",
+                    "size": 45,
+                    "bold": true
+                }
+            ]
+        },
+        {
+            "id": "g-38",
+            "x": 1198,
+            "y": 288,
+            "items": [
+                {
+                    "id": "i-36",
+                    "kind": "iconButton",
+                    "label": "Icon Button",
+                    "icon": "pause",
+                    "variant": "tonal",
+                    "size": 64
+                },
+                {
+                    "id": "i-37",
+                    "kind": "iconButton",
+                    "label": "Icon Button",
+                    "icon": "refresh",
+                    "variant": "outlined",
+                    "size": 64
+                }
+            ]
+        },
+        {
+            "id": "g-40",
+            "x": 1080,
+            "y": 376,
+            "items": [
+                {
+                    "id": "i-39",
+                    "kind": "button",
+                    "label": "Show the address",
+                    "icon": "content_copy",
+                    "size": 380,
+                    "action": {
+                        "kind": "message",
+                        "message": "k7f2@tempmail.dev"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "g-42",
+            "x": 1080,
+            "y": 432,
+            "items": [
+                {
+                    "id": "t-41",
+                    "kind": "text",
+                    "label": "How it works",
+                    "size": 22,
+                    "bold": true
+                }
+            ]
+        },
+        {
+            "id": "g-46",
+            "x": 1080,
+            "y": 470,
+            "axis": "y",
+            "items": [
+                {
+                    "id": "i-43",
+                    "kind": "listItem",
+                    "label": "No sign-up, no password",
+                    "icon": "check_circle",
+                    "icon2": "chevron_right",
+                    "size": 380
+                },
+                {
+                    "id": "i-44",
+                    "kind": "listItem",
+                    "label": "Messages vanish with the timer",
+                    "icon": "check_circle",
+                    "icon2": "chevron_right",
+                    "size": 380
+                },
+                {
+                    "id": "i-45",
+                    "kind": "listItem",
+                    "label": "Nothing is kept after you leave",
+                    "icon": "check_circle",
+                    "icon2": "chevron_right",
+                    "size": 380
+                }
+            ]
+        },
+        {
+            "id": "g-48",
+            "x": 1080,
+            "y": 716,
+            "items": [
+                {
+                    "id": "i-47",
+                    "kind": "button",
+                    "label": "Back to inbox",
+                    "icon": "arrow_back",
+                    "variant": "tonal",
+                    "size": 380,
+                    "action": {
+                        "to": "f-01",
+                        "transition": "slideLeft"
+                    }
+                }
+            ]
+        }
+    ],
+    "frames": [
+        {
+            "id": "f-01",
+            "name": "Inbox",
+            "x": 0,
+            "y": 0
+        },
+        {
+            "id": "f-02",
+            "name": "Message",
+            "x": 532,
+            "y": 0
+        },
+        {
+            "id": "f-03",
+            "name": "Address",
+            "x": 1064,
+            "y": 0
+        }
+    ],
+    "paletteKey": "teal",
+    "title": "Temp Mail",
+    "theme": {}
+}

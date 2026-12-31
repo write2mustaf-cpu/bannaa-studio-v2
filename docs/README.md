@@ -16,6 +16,7 @@ what it deliberately leaves out.
 | contribute a change | [../CONTRIBUTING.md](../CONTRIBUTING.md) |
 | report a vulnerability | [../SECURITY.md](../SECURITY.md) |
 | see what has been verified and when | [verification.md](verification.md) |
+| see an app built with the builder, end to end | [../examples/temp-mail/README.md](../examples/temp-mail/README.md) |
 
 ## All documents
 

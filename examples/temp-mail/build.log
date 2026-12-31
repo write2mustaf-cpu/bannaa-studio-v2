@@ -1,0 +1,19 @@
+Bannaa Studio — apk / release
+project: /tmp/robolectric-TempMailBuildTest_theBuilderMakesASignedApkOfTheDesign11652995779911780559/ai.m3ecanvas.app.debug-dataDir/files/builds/apk-1798728621773/project
+runtime dex: 646 KB in 1 file(s)
+icon: 192×192 GearLayers
+key: tempmail D1:7B:99:47:6B:F6:F0:26:2C:57:4C:DF:A7:B0:30:BC…
+sealed: AES-256-GCM + HKDF-SHA256, key from signature, 1 KB payload, 2 digest(s) sealed in
+on tamper: log
+manifest: ai.m3ecanvas.tempmail v1.0 (1) release
+unsigned apk: 269 KB
+signed: 276 KB, APK Signature Scheme v3
+apk: /tmp/robolectric-TempMailBuildTest_theBuilderMakesASignedApkOfTheDesign11652995779911780559/ai.m3ecanvas.app.debug-dataDir/files/builds/apk-1798728621773/Temp-Mail-release.apk
+check zip: ok — 6 entries, 276 KB
+check alignment: ok — stored entries are four-byte aligned
+check manifest: ok — ai.m3ecanvas.tempmail v1, launcher ai.m3ecanvas.runtime.RuntimeActivity
+check resources: ok — one package, 748 bytes
+check seal: ok — 3 screens sealed, 2 digests, key signature
+check dex: ok — 646 KB
+check signature: ok — v3, C=US,O=Bannaa Studio,CN=Temp Mail
+the apk reads back: manifest, table, design, dex and signature all check out
