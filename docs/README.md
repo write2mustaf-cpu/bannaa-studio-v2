@@ -1,0 +1,76 @@
+# Documentation — التوثيق
+
+The entry point for everything written about Bannaa Studio. Each document states what it covers and
+what it deliberately leaves out.
+
+## Start here
+
+| If you want to… | Read |
+|---|---|
+| install the app on a phone | [installation.md](installation.md) |
+| build, sign and verify it yourself | [building.md](building.md) |
+| know what the app can do | [features.md](features.md) |
+| understand how it is put together | [architecture.md](architecture.md) |
+| find where a piece of code lives | [source-map.md](source-map.md) |
+| check a download against its checksum | [releases.md](releases.md) |
+| contribute a change | [../CONTRIBUTING.md](../CONTRIBUTING.md) |
+| report a vulnerability | [../SECURITY.md](../SECURITY.md) |
+| see what has been verified and when | [verification.md](verification.md) |
+
+## All documents
+
+| Document | Contents |
+|---|---|
+| [installation.md](installation.md) | Download, requirements, permissions, first run, updating. |
+| [building.md](building.md) | JDK and SDK requirements, Gradle tasks, signing, verification, CI release path. |
+| [features.md](features.md) | The designer, preview, projects, assistant, builder, languages — feature by feature. |
+| [architecture.md](architecture.md) | Modules, data flow, and the rules the code does not break. |
+| [source-map.md](source-map.md) | The code map: every folder and its entry point. |
+| [releases.md](releases.md) | Versions, APK checksums, how a release is cut, the automated signed build. |
+| [branches.md](branches.md) | Branch and tag policy. |
+| [faq.md](faq.md) | Download, install, build and behaviour questions. |
+| [verification.md](verification.md) | The verification record: what was run, what it produced, what was not tested. |
+| [verification/](verification/) | The recorded SHA-256 manifests for the app tree. |
+| [README.ar.md](README.ar.md) | الواجهة العربية للتوثيق. |
+
+Outside `docs/`:
+
+| Document | Contents |
+|---|---|
+| [../README.md](../README.md) | The front page. |
+| [../CHANGELOG.md](../CHANGELOG.md) | Release history, quoting commit subjects unchanged. |
+| [../CONTRIBUTING.md](../CONTRIBUTING.md) | How to contribute, and what "tested" has to mean. |
+| [../SECURITY.md](../SECURITY.md) | Private reporting, supported versions, secret handling, the Dependabot finding. |
+| [../CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | Conduct. |
+| [../SUPPORT.md](../SUPPORT.md) | Official channels. |
+| [../PARITY.md](../PARITY.md) | The original specification record. |
+| [../android/BUILD.md](../android/BUILD.md) | How the app builds an APK on the device. |
+| [../android/README.md](../android/README.md) | The app-level source map. |
+
+## Rules these documents follow
+
+1. **No invented results.** Every number is from a run that happened; if something was not run, it
+   says so.
+2. **No dead links.** `./scripts/verify.sh` fails the build when a relative link does not resolve.
+3. **No secrets.** No key, password or token appears in any document, ever.
+4. **One claim, one place.** A fact lives in one document; the others link to it instead of copying
+   it, so a correction only has to be made once.
+
+---
+
+## بالعربية
+
+هذا المجلد مرجع التوثيق كاملًا. ابدأ من الجدول أعلاه حسب ما تريد:
+
+| إن أردت… | اقرأ |
+|---|---|
+| تركيب التطبيق | [installation.md](installation.md) |
+| البناء والتوقيع بنفسك | [building.md](building.md) |
+| معرفة ما يفعله التطبيق | [features.md](features.md) |
+| فهم البنية الداخلية | [architecture.md](architecture.md) |
+| إيجاد موضع شيفرة معيّنة | [source-map.md](source-map.md) |
+| التحقق من بصمة تنزيل | [releases.md](releases.md) |
+| المساهمة | [../CONTRIBUTING.md](../CONTRIBUTING.md) |
+| الإبلاغ عن ثغرة | [../SECURITY.md](../SECURITY.md) |
+
+قواعد هذه الوثائق: لا نتيجة مخترعة، ولا رابط ميت، ولا سرّ مكتوب، وكل حقيقة في موضع واحد.

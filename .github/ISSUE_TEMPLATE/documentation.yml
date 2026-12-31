@@ -1,0 +1,45 @@
+name: خطأ في التوثيق · Documentation problem
+description: رابط لا يفتح، خطوة ناقصة، جملة خاطئة، أو شيء في التوثيق لا يطابق التطبيق.
+title: "[توثيق] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        التوثيق هنا يُفحص آليًا: `./scripts/verify.sh` يفشل على أي رابط نسبي مكسور. فإن كان الرابط
+        لا يفتح عندك فقط، فالمشكلة غالبًا في المتصفح أو في النسخة المعروضة — جرّب الرابط من الصفحة
+        على GitHub مباشرة قبل الإبلاغ.
+  - type: input
+    id: where
+    attributes:
+      label: الملف أو الرابط
+      description: مسار الملف، أو الرابط الكامل الذي لا يعمل.
+      placeholder: docs/installation.md — قسم «Updating»
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: ما الخطأ؟
+      description: ماذا تقول الوثيقة، وماذا كان يجب أن تقول؟
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: الدليل
+      description: |
+        ما يجعل الجملة خاطئة: مخرجات أمر، لقطة من التطبيق، أو سطر في الشيفرة. الوثيقة التي تُصحَّح
+        بلا دليل تُصحَّح بلا دليل.
+    validations:
+      required: false
+  - type: dropdown
+    id: language
+    attributes:
+      label: اللغة
+      options:
+        - العربية
+        - English
+        - الاثنتان · both
+    validations:
+      required: true

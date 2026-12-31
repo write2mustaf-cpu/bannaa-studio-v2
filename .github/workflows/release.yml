@@ -63,7 +63,7 @@ jobs:
             echo "present=true" >> "$GITHUB_OUTPUT"
           else
             echo "present=false" >> "$GITHUB_OUTPUT"
-            echo "::warning title=No signing key::M3E_KEYSTORE_BASE64 is not set. No APK is built and no release asset is uploaded. See docs/RELEASES.md."
+            echo "::warning title=No signing key::M3E_KEYSTORE_BASE64 is not set. No APK is built and no release asset is uploaded. See docs/releases.md."
           fi
 
       - name: Build the release APK
