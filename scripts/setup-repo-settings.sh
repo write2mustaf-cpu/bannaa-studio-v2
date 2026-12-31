@@ -29,7 +29,7 @@ run() {
 }
 
 step "Repository settings (merge policy, wiki off, secret scanning, push protection)"
-run "merge policy + security_and_analysis" curl -sS -o /dev/null -w '' -X PATCH "${AUTH[@]}" "${JSON[@]}" "$API" --input - <<'JSON'
+run "merge policy + security_and_analysis" curl -sS -o /dev/null -w '' -X PATCH "${AUTH[@]}" "${JSON[@]}" "$API" --data-binary @- <<'JSON'
 {
   "has_issues": true,
   "has_wiki": false,
@@ -53,12 +53,12 @@ step "Private vulnerability reporting"
 run "private vulnerability reporting" curl -sS -o /dev/null -X PUT "${AUTH[@]}" "${JSON[@]}" "$API/private-vulnerability-reporting"
 
 step "Actions: least privilege by default"
-run "workflow permissions = read, no PR approval" curl -sS -o /dev/null -X PUT "${AUTH[@]}" "${JSON[@]}" "$API/actions/permissions/workflow" --input - <<'JSON'
+run "workflow permissions = read, no PR approval" curl -sS -o /dev/null -X PUT "${AUTH[@]}" "${JSON[@]}" "$API/actions/permissions/workflow" --data-binary @- <<'JSON'
 { "default_workflow_permissions": "read", "can_approve_pull_request_reviews": false }
 JSON
 
 step "Branch protection on main"
-run "main protection" curl -sS -o /dev/null -X PUT "${AUTH[@]}" "${JSON[@]}" "$API/branches/main/protection" --input - <<'JSON'
+run "main protection" curl -sS -o /dev/null -X PUT "${AUTH[@]}" "${JSON[@]}" "$API/branches/main/protection" --data-binary @- <<'JSON'
 {
   "required_status_checks": {
     "strict": true,
@@ -82,12 +82,12 @@ run "main protection" curl -sS -o /dev/null -X PUT "${AUTH[@]}" "${JSON[@]}" "$A
 JSON
 
 step "Tag protection for v*"
-run "tag protection v*" curl -sS -o /dev/null -X POST "${AUTH[@]}" "${JSON[@]}" "$API/tags/protection" --input - <<'JSON'
+run "tag protection v*" curl -sS -o /dev/null -X POST "${AUTH[@]}" "${JSON[@]}" "$API/tags/protection" --data-binary @- <<'JSON'
 { "pattern": "v*" }
 JSON
 
 step "Topics"
-run "topics" curl -sS -o /dev/null -X PUT "${AUTH[@]}" "${JSON[@]}" "$API/topics" --input - <<'JSON'
+run "topics" curl -sS -o /dev/null -X PUT "${AUTH[@]}" "${JSON[@]}" "$API/topics" --data-binary @- <<'JSON'
 {
   "names": [
     "android", "kotlin", "jetpack-compose", "material3", "material-you",
