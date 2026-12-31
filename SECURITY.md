@@ -56,6 +56,44 @@
 * هجمات الحرمان من الخدمة، وهندسة الاجتماعية، وأخطاء الإملاء.
 * الإصدارات القديمة التي خرجت من الدعم.
 
+## تنبيهات Dependabot: ماذا تعني هنا
+
+المستودع يفتح تنبيهات Dependabot تلقائيًا. عند إنشاء النسخة كانت **٣٠ تنبيهًا مفتوحًا**، وكلها
+مُبلَّغ عنها على `android/settings.gradle.kts`، أي على **مسار أدوات البناء** لا على شيفرة التطبيق:
+
+| الحزمة | الشدّة | موجودة في الـ APK المنشور؟ |
+|---|---|---|
+| `io.netty:*` | حرجة/عالية/متوسطة | **لا** |
+| `org.bouncycastle:*` | حرجة/عالية/متوسطة | **لا** |
+| `com.google.guava:*` | عالية | **لا** |
+| `com.squareup.wire:*` | عالية | **لا** |
+| `io.opentelemetry:*` | متوسطة | **لا** |
+| `org.json:json` | متوسطة | **لا** (المستخدم هو `org.json` المدمج في أندرويد) |
+| `org.jetbrains.kotlin:kotlin-gradle-plugin` | متوسطة | **لا** |
+
+الأدلّة، ويُعاد إنتاجها بأمر واحد:
+
+```bash
+# ١) ما يدخل فعلاً في زمن التشغيل
+cd android && ./gradlew -q :app:dependencies --configuration debugRuntimeClasspath | grep -iE "netty|bouncycastle|guava|wire|opentelemetry"
+
+# ٢) ما وصل فعلاً إلى الـ APK المنشور
+python3 - <<'EOF'
+import zipfile
+blob = b''.join(zipfile.ZipFile('dist/bannaa-studio-1.17.0.apk').read(n)
+                for n in zipfile.ZipFile('dist/bannaa-studio-1.17.0.apk').namelist() if n.endswith('.dex'))
+for name, needle in {'netty': b'Lio/netty', 'bouncycastle': b'Lorg/bouncycastle',
+                     'guava': b'Lcom/google/common', 'wire': b'Lcom/squareup/wire',
+                     'opentelemetry': b'Lio/opentelemetry'}.items():
+    print(name, 'PRESENT' if needle in blob else 'absent')
+EOF
+```
+
+الخلاصة: هذه الثغرات في **أدوات البناء** التي تعمل على حاسوب المطوّر أو في CI، لا في التطبيق الذي
+يُثبّته المستخدم. لا يعني ذلك أنها بلا خطر — أداة بناء مصابة تُشغّل شيفرة على جهازك — لكنها ليست
+ثغرة في التطبيق المنشور، ولا تُعالَج بتغيير ملفات التطبيق. تُعالَج بتحديث Gradle وAGP وJDK، وهذا
+ما تفعله طلبات Dependabot المفتوحة.
+
 ## كيف يحفظ هذا المستودع الأسرار
 
 | القاعدة | كيف تُنفَّذ |
@@ -109,6 +147,37 @@ Keystore), the MCP/OAuth client, project import/export (`.bnaa`), exported compo
 
 **Out of scope:** issues requiring a rooted device or physical access, third-party AI endpoints the
 user configures themselves, denial of service, social engineering, and unsupported versions.
+
+### Dependabot alerts: what they mean here
+
+The repository turns on Dependabot alerts by default. When this copy was made it carried **30 open
+alerts**, every one of them reported against `android/settings.gradle.kts` — the **build toolchain**
+graph, not app code:
+
+| Package | Severity | Present in the shipped APK? |
+|---|---|---|
+| `io.netty:*` | critical/high/medium | **no** |
+| `org.bouncycastle:*` | critical/high/medium | **no** |
+| `com.google.guava:*` | high | **no** |
+| `com.squareup.wire:*` | high | **no** |
+| `io.opentelemetry:*` | medium | **no** |
+| `org.json:json` | medium | **no** (Android's own `org.json` is the one used) |
+| `org.jetbrains.kotlin:kotlin-gradle-plugin` | medium | **no** |
+
+The evidence, reproducible with one command:
+
+```bash
+cd android && ./gradlew -q :app:dependencies --configuration debugRuntimeClasspath \
+  | grep -iE "netty|bouncycastle|guava|wire|opentelemetry"
+```
+
+and the symbol scan over `classes.dex` shown in the Arabic section above.
+
+So: these are vulnerabilities in the **build tooling** that runs on a developer machine or in CI, not
+in the app a user installs. That is not the same as harmless — an infected build tool runs code on
+your machine — but it is not a shipped vulnerability, and it is not fixed by changing app files. It
+is fixed by moving Gradle, AGP and the JDK forward, which is what the open Dependabot pull requests
+are for.
 
 ### Secret handling in this repository
 
