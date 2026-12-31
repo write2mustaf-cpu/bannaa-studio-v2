@@ -20,6 +20,7 @@
   <img alt="Compose" src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white">
   <img alt="No WebView" src="https://img.shields.io/badge/WebView-none-critical?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-1E6B3A?style=flat-square">
+  <a href="releases/latest"><img alt="Download the APK" src="https://img.shields.io/badge/download-APK-2E7D32?style=flat-square&logo=android&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -103,6 +104,16 @@ cd android
 التوقيع: `android/keystore.properties` (متجاهَل من Git) أو متغيرات `M3E_KEYSTORE`،
 `M3E_STORE_PASSWORD`، `M3E_KEY_PASSWORD`. بلا مفتاح، يُستخدم مفتاح التصحيح للتجربة فقط.
 
+### التحقق بأمر واحد
+
+```bash
+./scripts/verify.sh                # الملفات والروابط والأسرار — بلا JDK
+./scripts/verify.sh --with-tests   # ويضيف الاختبارات
+```
+
+يفحص أن ملفات التطبيق لم تتغيّر عن البصمات المسجّلة، وأن كل رابط محلي يصل إلى هدفه، وأنه لا يوجد
+مفتاح مكتوب في الشجرة. الفحص نفسه يعمل في CI على كل طلب سحب.
+
 ### هيكل المستودع
 
 ```
@@ -135,6 +146,7 @@ bannaa-studio-v2/
 | [docs/BRANCHES.md](docs/BRANCHES.md) | سياسة الفروع والوسوم |
 | [docs/FAQ.md](docs/FAQ.md) | أسئلة التنزيل والتركيب والبناء |
 | [docs/VERIFICATION.md](docs/VERIFICATION.md) | سجل التحقق وبصمات الملفات |
+| [CHANGELOG.md](CHANGELOG.md) | سجل الإصدارات بنصوص الالتزامات كما هي |
 | [android/README.md](android/README.md) | خريطة الشيفرة بالتفصيل |
 | [android/BUILD.md](android/BUILD.md) | كيف يُبنى APK داخل الجهاز |
 | [PARITY.md](PARITY.md) | ما أُثبت أنه يعمل، وما لم يُختبر |
@@ -232,6 +244,16 @@ cd android
 Signing: `android/keystore.properties` (git-ignored) or `M3E_KEYSTORE`, `M3E_STORE_PASSWORD`,
 `M3E_KEY_PASSWORD`. Without a key the debug key is used, for testing only.
 
+### Verify in one command
+
+```bash
+./scripts/verify.sh                # files, links and secrets — no JDK needed
+./scripts/verify.sh --with-tests   # and the unit suite
+```
+
+It checks that the app files still match the recorded checksums, that every relative link resolves,
+and that no key is written into the tree. The same check runs in CI on every pull request.
+
 ### Repository layout
 
 ```
@@ -265,6 +287,7 @@ The detailed file map — every folder and where to start reading — is in
 | [docs/BRANCHES.md](docs/BRANCHES.md) | branch and tag policy |
 | [docs/FAQ.md](docs/FAQ.md) | download, install and build questions |
 | [docs/VERIFICATION.md](docs/VERIFICATION.md) | verification record and file checksums |
+| [CHANGELOG.md](CHANGELOG.md) | release history, quoting the commit subjects unchanged |
 | [android/README.md](android/README.md) | the detailed source map |
 | [android/BUILD.md](android/BUILD.md) | how an APK is built on the device |
 | [PARITY.md](PARITY.md) | what is proven and what is untested |
