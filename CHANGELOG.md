@@ -49,6 +49,7 @@ repository only; no file under `android/` or `dist/` is touched.
 | 2026-12-31 | chore: verification scripts, docs check, funding links, editor and attribute files |
 | 2026-12-31 | ci: a signed release workflow that refuses the debug key, and grouped Dependabot |
 | 2026-12-31 | docs: an English front page with badges, a documentation index, and a screenshots folder that says it is empty |
+| 2026-12-31 | docs: 26 screenshots of the real interface, rendered by the app's own screenshot tests |
 
 ## How a release is recorded · كيف يُسجَّل إصدار
 
