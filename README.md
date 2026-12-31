@@ -293,6 +293,9 @@ bannaa-studio-v2/
 |---|---|
 | [docs/README.md](docs/README.md) | the documentation index |
 | [docs/features.md](docs/features.md) | every feature, in detail |
+| [docs/usage.md](docs/usage.md) | the walkthrough: empty phone to installed APK |
+| [docs/screenshots.md](docs/screenshots.md) | the gallery: 26 images of the real interface |
+| [docs/roadmap.md](docs/roadmap.md) | what is next, what is refused, and why |
 | [docs/installation.md](docs/installation.md) | install, requirements, permissions, first run |
 | [docs/building.md](docs/building.md) | build, sign and verify from source |
 | [docs/architecture.md](docs/architecture.md) | modules, data flow, non-negotiable rules |
@@ -398,6 +401,9 @@ app belong in the support group above.
 |---|---|
 | التنزيل | [أحدث إصدار](https://github.com/write2mustaf-cpu/bannaa-studio-v2/releases/latest) |
 | المميزات | [docs/features.md](docs/features.md) |
+| الاستخدام | [docs/usage.md](docs/usage.md) |
+| الصور | [docs/screenshots.md](docs/screenshots.md) |
+| خطة الطريق | [docs/roadmap.md](docs/roadmap.md) |
 | التركيب | [docs/installation.md](docs/installation.md) |
 | البناء من المصدر | [docs/building.md](docs/building.md) |
 | المعمارية | [docs/architecture.md](docs/architecture.md) |

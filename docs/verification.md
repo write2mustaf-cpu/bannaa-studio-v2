@@ -99,9 +99,9 @@ cd android
 
 | النتيجة | القيمة |
 |---|---|
-| ملفات Markdown | 18 |
-| روابط محلية مفحوصة | 113 |
-| روابط خارجية | 32 |
+| ملفات Markdown | 28 |
+| روابط محلية مفحوصة | 288 (منها 26 صورة) |
+| روابط خارجية | 58 |
 | روابط محلية مكسورة | **0** |
 
 الأداة تفكّ الروابط النسبية من مكان كل ملف، وتتحقق من وجود الملف الهدف، ومن وجود العنوان داخل
@@ -233,9 +233,9 @@ Tablet renders were scaled to 50% to keep the repository light. Files live in `a
 
 | Result | Value |
 |---|---|
-| Markdown files | 18 |
-| Local links checked | 113 |
-| External links | 32 |
+| Markdown files | 28 |
+| Local links checked | 288 (26 of them images) |
+| External links | 58 |
 | Broken local links | **0** |
 
 The checker resolves relative links from each file's own location, checks the target exists, and

@@ -25,6 +25,8 @@ what it deliberately leaves out.
 | [building.md](building.md) | JDK and SDK requirements, Gradle tasks, signing, verification, CI release path. |
 | [features.md](features.md) | The designer, preview, projects, assistant, builder, languages — feature by feature. |
 | [screenshots.md](screenshots.md) | The gallery: 26 images of the real interface, with what each one shows. |
+| [usage.md](usage.md) | The walkthrough: empty phone to installed APK, step by step. |
+| [roadmap.md](roadmap.md) | What is next, what is refused, and why. |
 | [architecture.md](architecture.md) | Modules, data flow, and the rules the code does not break. |
 | [source-map.md](source-map.md) | The code map: every folder and its entry point. |
 | [releases.md](releases.md) | Versions, APK checksums, how a release is cut, the automated signed build. |

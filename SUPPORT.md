@@ -14,6 +14,7 @@
 | قناة التحديثات الرسمية | [t.me/SourceForging](https://t.me/SourceForging) | كل إصدار جديد يُعلَن هنا أولًا |
 | قناة تيليجرام | [t.me/+SiOMr4JAU8thZDFk](https://t.me/+SiOMr4JAU8thZDFk) | الأخبار والمناقشات |
 | مجموعة الدعم | [t.me/+ZXt8aHvs5ok2ZjM0](https://t.me/+ZXt8aHvs5ok2ZjM0) | أسئلة الاستخدام، ومساعدة في التركيب |
+| النقاشات على GitHub | [discussions](../../discussions) | سؤال طويل، فكرة، أو تجربة — تبقى مرئية للباحثين |
 | فيسبوك | [صفحة المشروع](https://www.facebook.com/share/1DuqpyXuTa/) | متابعة عامة |
 
 ## الدعم المالي
@@ -32,7 +33,7 @@
 |---|---|
 | عطل في التطبيق | [مشكلة جديدة](issues/new/choose) — قالب العطل |
 | طلب ميزة | [مشكلة جديدة](issues/new/choose) — قالب الميزة |
-| سؤال أو نقاش | [مجموعة الدعم](https://t.me/+ZXt8aHvs5ok2ZjM0) |
+| سؤال أو نقاش | [النقاشات](../../discussions) أو [مجموعة الدعم](https://t.me/+ZXt8aHvs5ok2ZjM0) |
 | ثغرة أمنية | **ليس في المشكلات العامة** — [SECURITY.md](SECURITY.md) |
 
 </div>
