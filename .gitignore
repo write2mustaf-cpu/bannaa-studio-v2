@@ -8,3 +8,9 @@ android/keystore.properties
 .idea/
 *.iml
 .DS_Store
+
+# signing material must never be committed
+*.jks
+*.keystore
+*.p12
+*.pfx

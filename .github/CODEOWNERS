@@ -1,0 +1,16 @@
+# Owners are asked to review changes to the paths they own.
+# The last matching pattern wins, so the specific paths sit below the catch-all.
+
+*                                   @write2mustaf-cpu
+
+# The app itself: one reviewer for the model, the UI and the on-device builder.
+/android/app/src/main/kotlin/ai/m3ecanvas/core/     @write2mustaf-cpu
+/android/app/src/main/kotlin/ai/m3ecanvas/build/    @write2mustaf-cpu
+/android/app/src/main/kotlin/ai/m3ecanvas/data/     @write2mustaf-cpu
+
+# Security-sensitive surfaces: signing, key storage, MCP/OAuth, manifests, workflows.
+/android/app/build.gradle.kts                       @write2mustaf-cpu
+/android/app/src/main/AndroidManifest.xml           @write2mustaf-cpu
+/android/app/src/main/res/xml/                      @write2mustaf-cpu
+/.github/                                           @write2mustaf-cpu
+/SECURITY.md                                        @write2mustaf-cpu
