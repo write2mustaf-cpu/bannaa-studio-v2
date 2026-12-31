@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 48 48" role="img" aria-label="Bannaa Studio">
+  <!-- The app's own mark: the launcher ground (deep violet into blue, corner to corner)
+       and its three pieces, taken unchanged from android/app/src/main/res/drawable/ic_bannaa_mark.xml -->
+  <defs>
+    <linearGradient id="bannaa-ground" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5A2A93"/>
+      <stop offset="0.5" stop-color="#3B3FBF"/>
+      <stop offset="1" stop-color="#1C6BFF"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bannaa-ground)" d="M10,0h28a10,10 0 0 1 10,10v28a10,10 0 0 1 -10,10h-28a10,10 0 0 1 -10,-10v-28a10,10 0 0 1 10,-10z"/>
+  <path fill="#FFFFFF" d="M14,13h17a2.5,2.5 0 0 1 2.5,2.5v2.5a2.5,2.5 0 0 1 -2.5,2.5h-17a2.5,2.5 0 0 1 -2.5,-2.5v-2.5a2.5,2.5 0 0 1 2.5,-2.5z"/>
+  <path fill="#FFFFFF" d="M14,23h9a2.5,2.5 0 0 1 2.5,2.5v7a2.5,2.5 0 0 1 -2.5,2.5h-9a2.5,2.5 0 0 1 -2.5,-2.5v-7a2.5,2.5 0 0 1 2.5,-2.5z"/>
+  <circle cx="32" cy="29" r="5.5" fill="#FFFFFF"/>
+</svg>

@@ -11,7 +11,7 @@
 | الملف | لماذا |
 |---|---|
 | `PARITY.md` | بند بند: ما يعمل، وكيف أُثبت أنه يعمل، وما لم يُختبر بعد |
-| `STATUS.md` | تاريخ الجولات: ما فعلته كل جولة، وما تأجّل ولماذا |
+| `android/STATUS.md` | تاريخ الجولات: ما فعلته كل جولة، وما تأجّل ولماذا |
 | `android/BUILD.md` | كيف يُبنى APK داخل الجهاز، خطوة بخطوة |
 
 القيد الأول الذي لا يُفاوَض عليه: **تطبيق أندرويد أصلي 100%**. لا WebView، لا ملفات ويب، لا
@@ -22,13 +22,13 @@
 تحتاج JDK 17 وما فوق، وAndroid SDK فيه platform 36 وbuild-tools 36.
 
 ```bash
-git clone https://github.com/write2mustaf-cpu/bannaa-studio.git
+git clone https://github.com/write2mustaf-cpu/bannaa-studio-v2.git
 cd bannaa-studio/android
 
 export JAVA_HOME=/path/to/jdk
 export ANDROID_HOME=/path/to/android-sdk
 
-./gradlew :app:testDebugUnitTest     # الاختبارات أولًا: 266 اختبارًا، 0 فشل
+./gradlew :app:testDebugUnitTest     # الاختبارات أولًا: 324 اختبارًا، 0 فشل
 ./gradlew :app:assembleDebug         # APK للتنصيب اليدوي
 ./gradlew :app:assembleRelease       # موقّع إن وُجد keystore.properties
 ```
@@ -90,10 +90,12 @@ russian)` ثم الترجمة الهندية واليابانية في `I18nHi.k
 
 لا تفتح مشكلة عامة لثغرة. أرسل وصفًا وإصدارًا وخطوات إعادة إنتاج إلى
 `mwings740@gmail.com`، أو عبر [Telegram](https://t.me/SourceForging). تُعالَج سرًّا.
+التفاصيل الكاملة والنطاق في [`SECURITY.md`](SECURITY.md).
 
 ## الترجمة
 
-اللغات الحالية: العربية، الإنجليزية، الروسية، الهندية، اليابانية. لإضافة لغة: أضف عنصرًا إلى
+اللغات الحالية سبع: العربية، الإنجليزية، الروسية، الهندية، اليابانية، الكورية، الصينية المبسطة
+(`I18nHi`, `I18nJa`, `I18nKo`, `I18nZh`). لإضافة لغة: أضف عنصرًا إلى
 `Lang`، ثم خريطة `I18n<Lang>.kt` بنفس المفاتيح، ثم أضفها إلى `TranslationTest`. لا تُترجم
 المصطلحات التقنية التي يراها المستخدم في أندرويد نفسه ترجمةً حرفية.
 
@@ -103,10 +105,10 @@ russian)` ثم الترجمة الهندية واليابانية في `I18nHi.k
 
 ## Quick reference (English)
 
-1. **Read** `PARITY.md`, `STATUS.md`, `android/BUILD.md` first.
+1. **Read** `PARITY.md`, `android/STATUS.md`, `android/BUILD.md` first.
 2. **Hard rule:** 100% native. No WebView, no web assets, no HTML screens.
 3. **Set up:** `cd android`, set `JAVA_HOME` and `ANDROID_HOME` (platform 36, build-tools 36), then
-   `./gradlew :app:testDebugUnitTest` (266 tests, 0 failures) and `./gradlew :app:assembleDebug`.
+   `./gradlew :app:testDebugUnitTest` (324 tests, 0 failures) and `./gradlew :app:assembleDebug`.
 4. **Branch:** `fix/…`, `feat/…`, `tr/…`, `docs/…`.
 5. **Test first:** a fix needs a test that fails before it and passes after. Tests drive real
    composables and read `AppModel` afterwards — a control that draws but changes nothing is a bug.
@@ -118,4 +120,7 @@ russian)` ثم الترجمة الهندية واليابانية في `I18nHi.k
    portrait and landscape.
 9. **Say what you did not test.** That section of the PR template is not decoration.
 10. **Docs travel with code:** update `PARITY.md` when behaviour changes, `STATUS.md` per round.
-11. **Security:** report privately to `mwings740@gmail.com`, never in a public issue.
+11. **Security:** report privately to `mwings740@gmail.com`, never in a public issue — see
+    [`SECURITY.md`](SECURITY.md).
+12. **Conduct:** by taking part you accept the [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+13. **Where to ask what:** [`SUPPORT.md`](SUPPORT.md) lists the official channels.

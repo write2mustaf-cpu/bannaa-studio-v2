@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 48 48" role="img" aria-label="Bannaa Studio mark">
+  <!-- The three pieces alone, without the ground, for use on a coloured background.
+       Geometry unchanged from android/app/src/main/res/drawable/ic_bannaa_mark.xml -->
+  <path fill="#FFFFFF" d="M14,13h17a2.5,2.5 0 0 1 2.5,2.5v2.5a2.5,2.5 0 0 1 -2.5,2.5h-17a2.5,2.5 0 0 1 -2.5,-2.5v-2.5a2.5,2.5 0 0 1 2.5,-2.5z"/>
+  <path fill="#FFFFFF" d="M14,23h9a2.5,2.5 0 0 1 2.5,2.5v7a2.5,2.5 0 0 1 -2.5,2.5h-9a2.5,2.5 0 0 1 -2.5,-2.5v-7a2.5,2.5 0 0 1 2.5,-2.5z"/>
+  <circle cx="32" cy="29" r="5.5" fill="#FFFFFF"/>
+</svg>
