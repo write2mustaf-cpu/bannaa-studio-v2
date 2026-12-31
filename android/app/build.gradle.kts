@@ -197,7 +197,7 @@ dependencies {
 
     /* the APK builder signs in-app: apksig is a pure-Java v2/v3 signer, bouncycastle makes the key */
     implementation("com.android.tools.build:apksig:8.7.3")
-    implementation("org.bouncycastle:bcpkix-jdk18on:1.78.1")
+    implementation("org.bouncycastle:bcpkix-jdk18on:1.87")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
