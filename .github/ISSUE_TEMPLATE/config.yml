@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: 💬 النقاشات · Discussions
+    url: https://github.com/write2mustaf-cpu/bannaa-studio-v2/discussions
+    about: سؤال، فكرة، أو تجربة مع التطبيق — أفضل مكان قبل فتح مشكلة.
   - name: 🔒 ثغرة أمنية · Security vulnerability
     url: https://github.com/write2mustaf-cpu/bannaa-studio-v2/security/policy
     about: لا تكتب الثغرة في مشكلة عامة. اقرأ سياسة الأمان وأبلغ سرًّا.
