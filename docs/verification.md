@@ -95,6 +95,11 @@ cd android
 
 التابلت صُغِّر إلى 50% لتخفيف المستودع. الملفات في `assets/screenshots/`.
 
+والسير نفسه جُرِّب على GitHub: التشغيل
+[52978302196](https://github.com/write2mustaf-cpu/bannaa-studio-v2/actions/runs/52978302196)
+انتهى `success`، والحزمة `screenshots-phone` حجمها 1.78 ميغابايت وفيها 12 ملفًا، وأحجام الملفات
+بالبايت مطابقة للرسم المحلي.
+
 ## 5. الروابط والتوثيق
 
 | النتيجة | القيمة |
@@ -228,6 +233,11 @@ environment, and inventing one is not acceptable.
 | Not tested | hardware behaviour: touch, animation, keyboard — needs a device |
 
 Tablet renders were scaled to 50% to keep the repository light. Files live in `assets/screenshots/`.
+
+The workflow itself was exercised on GitHub: run
+[52978302196](https://github.com/write2mustaf-cpu/bannaa-studio-v2/actions/runs/52978302196)
+finished `success`, artifact `screenshots-phone` is 1.78 MB with 12 files, and the per-file byte
+sizes match the local render exactly.
 
 ### 5. Links and documentation
 

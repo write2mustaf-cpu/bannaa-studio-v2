@@ -50,6 +50,25 @@ Outside `docs/`:
 | [../android/BUILD.md](../android/BUILD.md) | How the app builds an APK on the device. |
 | [../android/README.md](../android/README.md) | The app-level source map. |
 
+## Automation
+
+Seven workflows, and what each one is allowed to do. All of them hold `contents: read` except the
+release job, which needs `contents: write` to attach an APK to a release.
+
+| Workflow | Runs on | What it does | Can it write? |
+|---|---|---|---|
+| [ci.yml](../.github/workflows/ci.yml) | push to `main`, every pull request | unit tests, debug APK, test reports | no |
+| [docs.yml](../.github/workflows/docs.yml) | every pull request | `scripts/verify.sh`: app checksums, links, secrets | no |
+| [codeql.yml](../.github/workflows/codeql.yml) | push, pull request, weekly | CodeQL analysis for Java/Kotlin | no (security-events only) |
+| [dependency-review.yml](../.github/workflows/dependency-review.yml) | pull request | fails a PR that adds a vulnerable dependency | no |
+| [dependency-submission.yml](../.github/workflows/dependency-submission.yml) | push to `main` | feeds the dependency graph Dependabot reads | no |
+| [release.yml](../.github/workflows/release.yml) | a `v*` tag, or manually | builds a signed APK, refuses the debug key, attaches it | yes, releases |
+| [screenshots.yml](../.github/workflows/screenshots.yml) | manual only | renders `assets/screenshots` and uploads them as an artifact | no |
+
+`screenshots.yml` was verified by running it: [run 52978302196](https://github.com/write2mustaf-cpu/bannaa-studio-v2/actions/runs/52978302196)
+finished `success` with artifact `screenshots-phone` (1.78 MB, 12 files), and the byte sizes matched
+the local render exactly.
+
 ## Rules these documents follow
 
 1. **No invented results.** Every number is from a run that happened; if something was not run, it
