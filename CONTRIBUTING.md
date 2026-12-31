@@ -66,9 +66,13 @@ russian)` ثم الترجمة الهندية واليابانية في `I18nHi.k
 ## 4. شغّل الفحوص قبل الدفع
 
 ```bash
+./scripts/verify.sh --with-tests      # الملفات والروابط والأسرار، ثم الاختبارات
 ./gradlew :app:testDebugUnitTest      # يجب أن تبقى خضراء بالكامل
 ./gradlew :app:assembleDebug          # ثم ثبّت الـ APK على جهاز إن أمكن
 ```
+
+`scripts/verify.sh` بلا `--with-tests` لا يحتاج JDK ولا SDK: يفحص بصمات ملفات التطبيق، والروابط
+المحلية، وخلوّ الشجرة من المفاتيح. نفس الأمر يعمل في CI على كل طلب سحب.
 
 إن لم تستطع تجربة شيء (جهاز، تابلت، أندرويد 10، وضع داكن)، **اكتب ذلك في الطلب**. البند غير
 المُختبر يُذكر، ولا يُخفى، ولا يُدّعى نجاحه. هذا أهم بند في هذا الملف.
@@ -109,6 +113,8 @@ russian)` ثم الترجمة الهندية واليابانية في `I18nHi.k
 2. **Hard rule:** 100% native. No WebView, no web assets, no HTML screens.
 3. **Set up:** `cd android`, set `JAVA_HOME` and `ANDROID_HOME` (platform 36, build-tools 36), then
    `./gradlew :app:testDebugUnitTest` (324 tests, 0 failures) and `./gradlew :app:assembleDebug`.
+   `./scripts/verify.sh` alone needs neither JDK nor SDK: it checks the app-file checksums, the
+   relative links and the absence of keys, and it is the same command CI runs.
 4. **Branch:** `fix/…`, `feat/…`, `tr/…`, `docs/…`.
 5. **Test first:** a fix needs a test that fails before it and passes after. Tests drive real
    composables and read `AppModel` afterwards — a control that draws but changes nothing is a bug.

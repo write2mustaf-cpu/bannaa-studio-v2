@@ -1,0 +1,20 @@
+# Binary files: never diff them as text, never let a tool rewrite their line endings.
+# Text normalisation is deliberately not enabled here, so no existing file changes.
+*.apk   binary
+*.png   binary
+*.jpg   binary
+*.ttf   binary
+*.otf   binary
+*.jar   binary
+*.jks   binary
+*.keystore binary
+
+# Shell scripts must keep LF even on Windows checkouts.
+*.sh      text eol=lf
+*.py      text eol=lf
+
+# Recorded checksums are compared byte for byte.
+docs/verification/*.sha256 text eol=lf
+
+# Rendered artefacts: collapse them in review.
+*.svg diff=svg
