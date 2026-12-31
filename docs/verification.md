@@ -100,6 +100,29 @@ cd android
 انتهى `success`، والحزمة `screenshots-phone` حجمها 1.78 ميغابايت وفيها 12 ملفًا، وأحجام الملفات
 بالبايت مطابقة للرسم المحلي.
 
+## 4ج. تطبيق مبني بالباني — نُفِّذ فعلًا
+
+مثال `examples/temp-mail/`: تصميم من ثلاث شاشات أخرجه محرّك البناء في التطبيق كـ APK موقّع.
+البناء جرى في نسخة مؤقّتة من `android/` (سكربت `scripts/build-example.sh`)، وشجرة التطبيق هنا لم
+تُمسّ.
+
+```
+./scripts/build-example.sh
+```
+
+| الفحص | الأداة | النتيجة |
+|---|---|---|
+| الحزمة | `aapt2 dump badging` | `ai.m3ecanvas.tempmail` · `1.0` (1) · `Temp Mail` · minSdk 29 · targetSdk 36 |
+| الموارد | `aapt2 dump resources` | `string/app_name` و`mipmap/ic_launcher` فقط |
+| التوقيع | `apksigner verify -v --print-certs` | `Verifies` · v3 · `CN=Temp Mail, O=Bannaa Studio` |
+| المحاذاة | `zipalign -c -v 4` | `Verification successful` |
+| الأرشيف | `zipfile` | 6 مدخلات · `classes.dex` 646 KB · لا تصميم مقروء داخل الحزمة |
+| الاختباران | `TempMailBuildTest` + `TempMailShotsTest` | `BUILD SUCCESSFUL` · توقيع متحقَّق · ختم AES-256-GCM + HKDF-SHA256 يُفتح · 3 شاشات مرسومة |
+| التكرار | بناءان متتاليان | `design.json` والصور بنفس البصمات · الـ APK يختلف لأن المفتاح يُولَّد لكل بناء |
+
+ما لم يُختبر: تثبيت الحزمة على هاتف وتشغيلها — لا جهاز ولا محاكي في هذه البيئة. الحزمة
+متحقَّق منها بالأدوات، لا مُشغَّلة.
+
 ## 5. الروابط والتوثيق
 
 | النتيجة | القيمة |
