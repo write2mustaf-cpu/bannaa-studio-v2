@@ -62,7 +62,7 @@ run "main protection" curl -sS -o /dev/null -X PUT "${AUTH[@]}" "${JSON[@]}" "$A
 {
   "required_status_checks": {
     "strict": true,
-    "contexts": ["build", "analyze (java-kotlin)"]
+    "contexts": ["build", "docs", "analyze (java-kotlin)"]
   },
   "enforce_admins": false,
   "required_pull_request_reviews": {
